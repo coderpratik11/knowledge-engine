@@ -1,0 +1,36 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { domains, publishedCount, totalCount } from '../data/curriculum';
+const base = import.meta.env.BASE_URL;
+const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((topic) => topic.status === 'available').length;
+---
+<MainLayout title="Overview" description="A first-principles knowledge library for computer science and systems engineering.">
+  <div class="page-wrap">
+    <section class="hero">
+      <div class="eyebrow">A PERSONAL ENGINEERING KNOWLEDGE SYSTEM</div>
+      <h1>Understand the systems<br/> <span class="hero-title-accent">beneath the software.</span></h1>
+      <p class="lead">A structured journey through computer science and infrastructure engineering — from the physical machine to distributed platforms. Built around first principles, real mechanisms, practical investigation, and engineering judgement.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href={`${base}curriculum/`}>Explore the curriculum <span>↗</span></a><a class="btn" href={`${base}library/`}>Browse available lessons <span>→</span></a></div>
+    </section>
+    <section class="stats-row" aria-label="Library statistics">
+      <div class="stat"><strong>08</strong><span>Knowledge collections</span></div>
+      <div class="stat"><strong>{totalCount}</strong><span>Planned subjects</span></div>
+      <div class="stat"><strong>{publishedCount}</strong><span>Available subjects</span></div>
+      <div class="stat"><strong>01</strong><span>Learning philosophy</span></div>
+    </section>
+    <section>
+      <div class="section-heading"><div><div class="eyebrow">THE KNOWLEDGE MAP</div><h2 style="margin-top:9px">Eight connected domains</h2><p>Move from fundamentals to implementation and architecture.</p></div><span class="section-tag">A — H / COLLECTIONS</span></div>
+      <div class="domain-grid">
+        {domains.map((domain) => <a class="domain-card" href={`${base}curriculum/#domain-${domain.code.toLowerCase()}`}>
+          <div class="card-top"><span class="domain-icon">{domain.icon}</span><span class="topic-count">{topicCount(domain)} / {domain.subjects.length} SUBJECTS LIVE</span></div>
+          <h3>{domain.title}</h3><p>{domain.description}</p>
+          <div class="card-bottom"><span>{domain.subjects.length} subjects in syllabus</span><span>Explore collection ↗</span></div>
+        </a>)}
+      </div>
+    </section>
+    <section class="feature-grid">
+      <div class="feature-panel"><div class="eyebrow">HOW TO USE THIS LIBRARY</div><h3 style="margin-top:11px">Learn the mechanism, not the vocabulary.</h3><p>Each published subject is developed as a sequence of readable lessons. Start with the problem a mechanism solves, build a mental model, then inspect how it works and where it matters in real systems.</p><div class="feature-list"><div><span class="check">✓</span> First-principles explanations</div><div><span class="check">✓</span> Diagrams, examples, and engineering context</div><div><span class="check">✓</span> Practical investigations and knowledge checks</div></div></div>
+      <div class="feature-panel"><div class="eyebrow">CONTENT STATUS</div><h3 style="margin-top:11px">A complete map. A growing library.</h3><p>The full syllabus is visible from the beginning. The first two subjects in each collection are being developed for the prototype; later subjects remain discoverable and clearly marked as upcoming.</p><div class="callout"><span class="callout-mark">✳</span><p>This is a public educational resource. It does not require an account and does not collect personal learning progress.</p></div></div>
+    </section>
+  </div>
+</MainLayout>

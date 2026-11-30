@@ -1,0 +1,17 @@
+---
+const { chart, label = 'Technical diagram' } = Astro.props;
+---
+<figure class="diagram-frame">
+  <figcaption>{label}</figcaption>
+  <pre class="mermaid"><code>{chart}</code></pre>
+</figure>
+<style>
+.diagram-frame{margin:22px 0;border:1px solid #2a4052;border-radius:10px;background:#101b2a;padding:14px;overflow:auto}.diagram-frame figcaption{font:10px var(--mono);letter-spacing:.7px;color:#92a5ba;text-transform:uppercase;margin-bottom:12px}.diagram-frame pre{background:transparent!important;border:0!important;margin:0!important;display:flex;justify-content:center}.diagram-frame svg{max-width:100%;height:auto}
+</style>
+<script>
+  import mermaid from 'mermaid';
+  mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'strict', themeVariables: { primaryColor: '#1b3442', primaryTextColor: '#e7edf7', primaryBorderColor: '#688a76', lineColor: '#91ab9c', secondaryColor: '#17263a', tertiaryColor: '#10202b', fontFamily: 'DM Sans, sans-serif' } });
+  const renderCharts = async () => { try { await mermaid.run({ querySelector: '.mermaid' }); } catch (error) { console.error('Diagram rendering failed', error); } };
+  document.addEventListener('astro:page-load', renderCharts);
+  renderCharts();
+</script>

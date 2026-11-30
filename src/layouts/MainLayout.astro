@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+const { title = 'Knowledge Engine', description = 'A first-principles engineering knowledge library.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+const nav = [
+  { href: `${base}`, label: 'Overview', icon: '⌂' },
+  { href: `${base}curriculum/`, label: 'Curriculum', icon: '▦' },
+  { href: `${base}library/`, label: 'Knowledge library', icon: '▤' },
+  { href: `${base}references/`, label: 'References', icon: '↗' },
+  { href: `${base}about/`, label: 'About', icon: 'ⓘ' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content={description} />
+    <title>{title} · Knowledge Engine</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href={base} aria-label="Knowledge Engine home">
+          <span class="brand-mark">K<span>.</span></span>
+          <span><strong>knowledge<span class="brand-accent">engine</span></strong><small>ENGINEERING KNOWLEDGE SYSTEM</small></span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          {nav.map((item) => <a class:list={['nav-link', (path === item.href || (item.href !== base && path.startsWith(item.href))) && 'active']} href={item.href}><span class="nav-icon">{item.icon}</span>{item.label}</a>)}
+        </nav>
+        <div class="side-label domains-label">KNOWLEDGE DOMAINS</div>
+        <nav class="domain-mini-nav" aria-label="Knowledge domains">
+          {['Computer Architecture','Operating Systems','Networking','Distributed Systems','Cloud & Virtualization','GPU & AI Infrastructure','System Design','Engineering Practices'].map((name, i) => <a href={`${base}curriculum/#domain-${String.fromCharCode(97+i)}`}><span class="domain-code">{String.fromCharCode(65+i)}</span><span>{name}</span></a>)}
+        </nav>
+        <div class="sidebar-bottom"><span class="status-dot"></span><span>PUBLIC KNOWLEDGE LIBRARY</span><small>PROTOTYPE · v0.1</small></div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <div class="breadcrumb"><span>Knowledge Engine</span><span class="slash">/</span><strong>{title}</strong></div>
+          <div class="topbar-right"><span class="public-pill"><span></span> Public library</span><span class="avatar-mark">KE</span></div>
+        </header>
+        <slot />
+        <footer class="site-footer"><span>Knowledge Engine <span class="muted">· Learn the mechanisms beneath the systems.</span></span><span>CONTENT-FIRST PROTOTYPE <span class="footer-dot">●</span> v0.1</span></footer>
+      </main>
+    </div>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+      const sidebar = document.querySelector<HTMLElement>('#sidebar');
+      toggle?.addEventListener('click', () => {
+        const open = sidebar?.classList.toggle('sidebar-open') ?? false;
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      sidebar?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => sidebar.classList.remove('sidebar-open')));
+    </script>
+  </body>
+</html>

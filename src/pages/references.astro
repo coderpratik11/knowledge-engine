@@ -1,0 +1,11 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { references } from '../data/references';
+---
+<MainLayout title="References" description="Curated authoritative references supporting Knowledge Engine lessons.">
+  <div class="page-wrap">
+    <section class="page-intro"><div class="eyebrow">SOURCE LIBRARY</div><h1>References.</h1><p class="lead">A curated starting point for textbooks, specifications, official documentation, and engineering literature used to develop the lessons.</p></section>
+    <div class="topic-list">{references.map((ref, index) => <article class="topic-row available"><div class="topic-number">{String(index+1).padStart(2,'0')}</div><div><h3><a href={ref.url} target="_blank" rel="noreferrer">{ref.title} ↗</a></h3><p>{ref.author} · {ref.domains.join(' / ')}</p></div><span class="topic-status available">REFERENCE</span></article>)}</div>
+    <p class="reading-note">References are starting points, not blanket endorsements of every claim in the site. Individual lessons should cite the particular chapter, section, specification, or documentation page that supports the explanation.</p>
+  </div>
+</MainLayout>

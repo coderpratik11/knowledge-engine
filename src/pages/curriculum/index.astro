@@ -1,0 +1,20 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { domains } from '../../data/curriculum';
+const base = import.meta.env.BASE_URL;
+---
+<MainLayout title="Curriculum" description="Explore the complete eight-domain computer science and systems engineering syllabus.">
+  <div class="page-wrap">
+    <section class="page-intro"><div class="eyebrow">MASTER SYLLABUS · 08 COLLECTIONS</div><h1>The curriculum.</h1><p class="lead">A prerequisite-aware map of the knowledge required to understand, investigate, and design complex computing systems. Published subjects are readable now; upcoming subjects remain visible as part of the full plan.</p></section>
+    <div class="callout" style="margin:0 0 25px"><span class="callout-mark">ⓘ</span><p><strong>Reading status:</strong> Available means the subject has a published reading page. Upcoming means it is included in the master syllabus but its learning material has not yet been published.</p></div>
+    {domains.map((domain) => <section class="domain-section" id={`domain-${domain.code.toLowerCase()}`}>
+      <div class="domain-section-heading"><span class="domain-icon">{domain.icon}</span><h2>{domain.code}. {domain.title}</h2><span>{domain.subjects.filter(t=>t.status==='available').length} LIVE / {domain.subjects.length} TOTAL</span></div>
+      <p class="lead" style="font-size:12px;margin:0 0 13px">{domain.description}</p>
+      <div class="topic-list">{domain.subjects.map((topic, index) => <article class:list={['topic-row', topic.status]}>
+        <div class="topic-number">{domain.code}.{String(index+1).padStart(2,'0')}</div>
+        <div><h3>{topic.status === 'available' ? <a href={`${base}library/${topic.id}/`}>{topic.title} ↗</a> : topic.title}</h3><p>{topic.summary}</p></div>
+        <span class:list={['topic-status', topic.status]}>{topic.status === 'available' ? 'AVAILABLE' : 'UPCOMING'}</span>
+      </article>)}</div>
+    </section>)}
+  </div>
+</MainLayout>
