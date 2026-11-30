@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import { domains, publishedCount, totalCount } from '../data/curriculum';
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../utils/paths';
 const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((topic) => topic.status === 'available').length;
 ---
 <MainLayout title="Overview" description="A first-principles knowledge library for computer science and systems engineering.">
@@ -10,7 +10,7 @@ const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((t
       <div class="eyebrow">A PERSONAL ENGINEERING KNOWLEDGE SYSTEM</div>
       <h1>Understand the systems<br/> <span class="hero-title-accent">beneath the software.</span></h1>
       <p class="lead">A structured journey through computer science and infrastructure engineering — from the physical machine to distributed platforms. Built around first principles, real mechanisms, practical investigation, and engineering judgement.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href={`${base}curriculum/`}>Explore the curriculum <span>↗</span></a><a class="btn" href={`${base}library/`}>Browse available lessons <span>→</span></a></div>
+      <div class="hero-actions"><a class="btn btn-primary" href={withBase('curriculum/')}>Explore the curriculum <span>↗</span></a><a class="btn" href={withBase('library/')}>Browse available lessons <span>→</span></a></div>
     </section>
     <section class="stats-row" aria-label="Library statistics">
       <div class="stat"><strong>08</strong><span>Knowledge collections</span></div>
@@ -21,7 +21,7 @@ const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((t
     <section>
       <div class="section-heading"><div><div class="eyebrow">THE KNOWLEDGE MAP</div><h2 style="margin-top:9px">Eight connected domains</h2><p>Move from fundamentals to implementation and architecture.</p></div><span class="section-tag">A — H / COLLECTIONS</span></div>
       <div class="domain-grid">
-        {domains.map((domain) => <a class="domain-card" href={`${base}curriculum/#domain-${domain.code.toLowerCase()}`}>
+        {domains.map((domain) => <a class="domain-card" href={withBase(`curriculum/#domain-${domain.code.toLowerCase()}`)}>
           <div class="card-top"><span class="domain-icon">{domain.icon}</span><span class="topic-count">{topicCount(domain)} / {domain.subjects.length} SUBJECTS LIVE</span></div>
           <h3>{domain.title}</h3><p>{domain.description}</p>
           <div class="card-bottom"><span>{domain.subjects.length} subjects in syllabus</span><span>Explore collection ↗</span></div>

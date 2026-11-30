@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import { domains } from '../../data/curriculum';
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../../utils/paths';
 ---
 <MainLayout title="Curriculum" description="Explore the complete eight-domain computer science and systems engineering syllabus.">
   <div class="page-wrap">
@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
       <p class="lead" style="font-size:12px;margin:0 0 13px">{domain.description}</p>
       <div class="topic-list">{domain.subjects.map((topic, index) => <article class:list={['topic-row', topic.status]}>
         <div class="topic-number">{domain.code}.{String(index+1).padStart(2,'0')}</div>
-        <div><h3>{topic.status === 'available' ? <a href={`${base}library/${topic.id}/`}>{topic.title} ↗</a> : topic.title}</h3><p>{topic.summary}</p></div>
+        <div><h3>{topic.status === 'available' ? <a href={withBase(`library/${topic.id}/`)}>{topic.title} ↗</a> : topic.title}</h3><p>{topic.summary}</p></div>
         <span class:list={['topic-status', topic.status]}>{topic.status === 'available' ? 'AVAILABLE' : 'UPCOMING'}</span>
       </article>)}</div>
     </section>)}

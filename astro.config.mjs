@@ -8,9 +8,11 @@ const site =
 const configuredBase =
   process.env.SITE_BASE_PATH || '/knowledge-engine/';
 
-const base = configuredBase.endsWith('/')
-  ? configuredBase
-  : `${configuredBase}/`;
+const basePath = configuredBase
+  .replace(/\\/g, '/')
+  .replace(/\/+/g, '/')
+  .replace(/^\/+|\/+$/g, '');
+const base = basePath ? `/${basePath}/` : '/';
 
 export default defineConfig({
   site,

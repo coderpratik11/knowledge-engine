@@ -1,7 +1,7 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import { availableLessons } from '../../data/curriculum';
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../../utils/paths';
 ---
 <MainLayout title="Knowledge Library" description="Browse published first-principles engineering lessons.">
   <div class="page-wrap">
@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
     <label class="search-box"><span>⌕</span><input id="lesson-search" type="search" placeholder="Search concepts, subjects, or domains…" aria-label="Search published lessons"/><kbd style="font:9px var(--mono);color:#778aa3">/</kbd></label>
     <p class="result-count" id="result-count">{availableLessons.length} PUBLISHED SUBJECTS</p>
     <div class="topic-list" id="lesson-results">
-      {availableLessons.map((lesson, index) => <a class="topic-row available lesson-result" data-search={`${lesson.title} ${lesson.summary} ${lesson.domain.title} ${lesson.domain.shortTitle}`.toLowerCase()} href={`${base}library/${lesson.id}/`}>
+      {availableLessons.map((lesson, index) => <a class="topic-row available lesson-result" data-search={`${lesson.title} ${lesson.summary} ${lesson.domain.title} ${lesson.domain.shortTitle}`.toLowerCase()} href={withBase(`library/${lesson.id}/`)}>
         <div class="topic-number">{lesson.domain.code}.{String(lesson.domain.subjects.findIndex(t=>t.id===lesson.id)+1).padStart(2,'0')}</div>
         <div><h3>{lesson.title}</h3><p>{lesson.domain.title} · {lesson.summary}</p></div><span class="topic-status available">READ ↗</span>
       </a>)}

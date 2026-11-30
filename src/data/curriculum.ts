@@ -1,3 +1,5 @@
+import { withBase } from '../utils/paths';
+
 export type Topic = {
   id: string;
   title: string;
@@ -23,7 +25,7 @@ const topics = (items: Array<[string, string, string]>, available = 2): Topic[] 
     title,
     summary,
     status: index < available ? 'available' : 'upcoming',
-    path: index < available ? `/library/${id}/` : undefined,
+    path: index < available ? withBase(`library/${id}/`) : undefined,
   }));
 
 export const domains: Domain[] = [

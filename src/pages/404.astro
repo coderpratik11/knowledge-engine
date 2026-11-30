@@ -1,12 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-const base = import.meta.env.BASE_URL;
+import { withBase } from '../utils/paths';
 ---
 <MainLayout title="Not found">
   <div class="page-wrap" style="text-align:center;padding-top:90px;padding-bottom:100px">
     <div class="eyebrow" style="justify-content:center">404 · NOT IN THE KNOWLEDGE MAP</div>
     <h1>Page not found.</h1>
     <p class="lead" style="margin:0 auto">This page may not have been published yet, or the address may be incorrect.</p>
-    <div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href={base}>Return to overview</a><a class="btn" href={`${base}curriculum/`}>Explore curriculum</a></div>
+    <div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href={withBase('')}>Return to overview</a><a class="btn" href={withBase('curriculum/')}>Explore curriculum</a></div>
   </div>
 </MainLayout>
