@@ -25,6 +25,8 @@ To manage lesson Markdown from the curriculum page, start the local file API in 
 npm run editor
 ```
 
+On Windows, you can instead double-click [`start-local.bat`](./start-local.bat) to open the site and file API in separate terminal windows. Keep both windows open while using the local manager; close them to stop the services.
+
 Open the site at `http://localhost:4321/knowledge-engine/curriculum/`. Published topics show a **VIEW** link to the lesson. Draft files show **PREVIEW**, which opens a local preview without publishing. Use **Upload .MD** or **Manage .MD** to upload, replace, or delete a topic's file. The selected filename is not important: it is copied to `src/content/lessons/<topic-id>.md`, and the original file is left unchanged. This tool cannot create, edit, or delete curriculum sections or topics. It has no password and the file API binds only to `127.0.0.1`; it is available only during local development and is not included in the GitHub Pages site.
 
 Uploads change your local working tree. To publish them on GitHub Pages, review and commit the Markdown file, then push the commit to `main`. The curriculum JSON remains unchanged.
