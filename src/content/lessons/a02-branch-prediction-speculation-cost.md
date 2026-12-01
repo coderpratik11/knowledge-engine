@@ -5,7 +5,7 @@ subject: core-microarchitecture
 module: control-flow-speculation
 title: Branch Prediction, Speculation Cost and Spectre-Class Leaks
 slug: branch-prediction-speculation-cost
-status: draft
+status: available
 difficulty: advanced
 prerequisites:
   - architecture-out-of-order-execution
