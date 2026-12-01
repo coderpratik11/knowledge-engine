@@ -1,0 +1,37 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { domains } from '../../../data/curriculum';
+import { withBase } from '../../../utils/paths';
+
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return domains.flatMap((domain) =>
+    domain.subjects.map((topic) => ({
+      params: { topic: topic.id },
+      props: { topic },
+    })),
+  );
+}
+
+const { topic } = Astro.props;
+const entries = await getCollection('lessons');
+const entry = entries.find((candidate) => candidate.id === topic.id);
+if (!entry) Astro.response.status = 404;
+const Content = entry ? (await render(entry)).Content : null;
+const status = entry?.data.status ?? 'draft';
+---
+<MainLayout title={`Preview ${topic.code}`} description={`Local Markdown preview for ${topic.title}.`}>
+  <div class="page-wrap">
+    <div class="eyebrow"><a href={withBase('curriculum/')}>CURRICULUM</a><span>/</span><a href={withBase(`admin/${topic.id}/`)}>{topic.code} MANAGER</a><span>/</span>LOCAL PREVIEW</div>
+    <section class="page-intro">
+      <div class="eyebrow">LOCAL MARKDOWN PREVIEW · {status.toUpperCase()}</div>
+      <h1>{topic.title}</h1>
+      {topic.summary && <p class="lead">{topic.summary}</p>}
+    </section>
+    {entry ? <>
+      <div class="callout" style="margin-bottom:24px"><span class="callout-mark">ⓘ</span><p>This is a local preview. The topic remains <strong>{status === 'reviewed' || status === 'available' ? 'Available' : 'Upcoming'}</strong> according to its Markdown frontmatter; previewing does not publish it.</p></div>
+      <article class="article">{Content && <Content />}</article>
+    </> : <section class="empty-state">No Markdown file is stored for this topic yet.</section>}
+  </div>
+</MainLayout>

@@ -1,8 +1,8 @@
 export const references = [
-  { title: 'Computer Systems: A Programmer’s Perspective', author: 'Randal E. Bryant and David R. O’Hallaron', url: 'https://csapp.cs.cmu.edu/', domains: ['Computer Architecture', 'Operating Systems'] },
+  { title: 'Computer Systems: A Programmer’s Perspective', author: 'Randal E. Bryant and David R. O’Hallaron', url: 'https://csapp.cs.cmu.edu/', domains: ['Computer Architecture', 'Operating Systems & Linux'] },
   { title: 'Computer Organization and Design', author: 'David A. Patterson and John L. Hennessy', url: 'https://www.elsevier.com/books/computer-organization-and-design/patterson/978-0-12-820109-1', domains: ['Computer Architecture'] },
-  { title: 'Operating Systems: Three Easy Pieces', author: 'Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', domains: ['Operating Systems'] },
-  { title: 'The Linux Programming Interface', author: 'Michael Kerrisk', url: 'https://man7.org/tlpi/', domains: ['Operating Systems'] },
+  { title: 'Operating Systems: Three Easy Pieces', author: 'Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', domains: ['Operating Systems & Linux'] },
+  { title: 'The Linux Programming Interface', author: 'Michael Kerrisk', url: 'https://man7.org/tlpi/', domains: ['Operating Systems & Linux'] },
   { title: 'Computer Networking: A Top-Down Approach', author: 'James F. Kurose and Keith W. Ross', url: 'https://gaia.cs.umass.edu/kurose_ross/', domains: ['Networking'] },
   { title: 'RFC Editor', author: 'Internet Engineering Task Force and RFC Series', url: 'https://www.rfc-editor.org/', domains: ['Networking', 'Distributed Systems'] },
   { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', url: 'https://dataintensive.net/', domains: ['Distributed Systems', 'System Design'] },
@@ -10,6 +10,6 @@ export const references = [
   { title: 'QEMU Documentation', author: 'QEMU Project', url: 'https://www.qemu.org/docs/master/', domains: ['Cloud & Virtualization'] },
   { title: 'Kubernetes Documentation', author: 'Kubernetes Project', url: 'https://kubernetes.io/docs/', domains: ['Cloud & Virtualization'] },
   { title: 'CUDA C++ Programming Guide', author: 'NVIDIA', url: 'https://docs.nvidia.com/cuda/cuda-c-programming-guide/', domains: ['GPU & AI Infrastructure'] },
-  { title: 'Pro Git', author: 'Scott Chacon and Ben Straub', url: 'https://git-scm.com/book/en/v2', domains: ['Engineering Practices'] },
-  { title: 'Google SRE Book', author: 'Google', url: 'https://sre.google/sre-book/table-of-contents/', domains: ['System Design', 'Engineering Practices'] },
+  { title: 'Pro Git', author: 'Scott Chacon and Ben Straub', url: 'https://git-scm.com/book/en/v2', domains: ['Engineering Practices & DevOps'] },
+  { title: 'Google SRE Book', author: 'Google', url: 'https://sre.google/sre-book/table-of-contents/', domains: ['System Design', 'Engineering Practices & DevOps'] },
 ];

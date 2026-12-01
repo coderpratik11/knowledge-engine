@@ -36,6 +36,8 @@ The library teaches the mechanisms beneath computing systems. It is not an inter
 
 ## Publication states
 
-- `available`: the reading page exists and has passed technical/editorial review.
-- `upcoming`: the subject is in the syllabus but its reading page is not published.
-- Draft content must not appear as `available` until reviewed.
+- Set Markdown frontmatter `status: reviewed` or `status: available` only after the lesson has passed technical and editorial review. Either value makes its topic Available.
+- Use `status: draft` (or omit the status) while the lesson is in progress; these files remain Upcoming.
+- A syllabus topic with no matching Markdown file is Upcoming.
+- The local curriculum page provides a PREVIEW link for drafts and a VIEW link for published lessons, plus topic-specific Upload/Manage links during development. Previewing a draft does not publish it. Uploading, replacing, and deleting changes only `src/content/lessons/<topic-id>.md`; the curriculum is not editable through this tool.
+- To publish changes to GitHub Pages, review and commit the Markdown file, then push it to `main`.

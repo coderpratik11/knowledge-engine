@@ -1,0 +1,160 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { domains } from '../../data/curriculum';
+import { withBase } from '../../utils/paths';
+
+export async function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return domains.flatMap((domain) =>
+    domain.subjects.map((topic) => ({
+      params: { topic: topic.id },
+      props: { topic },
+    })),
+  );
+}
+
+const { topic } = Astro.props;
+---
+<MainLayout title={`Manage ${topic.code}`} description={`Upload or delete the Markdown lesson for ${topic.title}.`}>
+  <div class="page-wrap">
+    <div class="eyebrow"><a href={withBase('curriculum/')}>CURRICULUM</a><span>/</span>{topic.code}</div>
+    <section class="page-intro">
+      <h1>Markdown for {topic.code}.</h1>
+      <p class="lead">{topic.title}</p>
+    </section>
+    <section class="feature-panel" id="lesson-manager" data-topic-id={topic.id} data-topic-code={topic.code}>
+      <div class="eyebrow">LOCAL TOPIC FILE</div>
+      <p class="lead" style="font-size:12px;margin-top:12px">
+        Uploading copies the selected file to <code>src/content/lessons/{topic.id}.md</code>. Replacing overwrites that file. The curriculum and the original file are not changed.
+      </p>
+      <div id="current-file" class="callout" role="status" style="margin-top:16px"><span class="callout-mark">…</span><p>Checking for a lesson file…</p></div>
+      <label for="markdown-file" style="display:block;margin:20px 0 8px;font-size:12px;color:#b9c7d9">Choose a Markdown file (.md)</label>
+      <input id="markdown-file" type="file" accept=".md,text/markdown" />
+      <p id="file-selection" class="hint">Select the topic file from your computer. Its filename does not need to match; the selected curriculum topic determines the saved filename.</p>
+      <div class="hero-actions">
+        <button id="upload-markdown" class="btn btn-primary" type="button" disabled>Upload / replace Markdown</button>
+        <button id="delete-markdown" class="btn" type="button" disabled>Delete topic Markdown</button>
+        <a
+          id="view-markdown"
+          class="btn"
+          data-preview-href={withBase(`admin/${topic.id}/preview/`)}
+          data-published-href={withBase(`library/${topic.id}/`)}
+          href={withBase(`admin/${topic.id}/preview/`)}
+          target="_blank"
+          rel="noreferrer"
+          hidden
+        >Preview draft</a>
+        <a class="btn" href={withBase('curriculum/')}>Back to curriculum</a>
+      </div>
+      <p id="operation-status" class="result-count" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+  <script>
+    const panel = document.querySelector<HTMLElement>('#lesson-manager');
+    const fileInput = document.querySelector<HTMLInputElement>('#markdown-file');
+    const uploadButton = document.querySelector<HTMLButtonElement>('#upload-markdown');
+    const deleteButton = document.querySelector<HTMLButtonElement>('#delete-markdown');
+    const viewLink = document.querySelector<HTMLAnchorElement>('#view-markdown');
+    const fileSelection = document.querySelector<HTMLElement>('#file-selection');
+    const currentFile = document.querySelector<HTMLElement>('#current-file');
+    const operationStatus = document.querySelector<HTMLElement>('#operation-status');
+    const topicId = panel?.dataset.topicId;
+    const apiUrl = 'http://127.0.0.1:4322/api/lesson';
+
+    const errorMessage = (error: unknown) =>
+      error instanceof Error ? error.message : 'An unexpected error occurred';
+
+    const showOperation = (message: string, isError = false) => {
+      if (!operationStatus) return;
+      operationStatus.textContent = message;
+      operationStatus.style.color = isError ? '#fca5a5' : '#c6f38c';
+    };
+
+    const fetchLesson = async () => {
+      if (!topicId || !currentFile || !deleteButton) return;
+      try {
+        const response = await fetch(`${apiUrl}?topicId=${encodeURIComponent(topicId)}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? 'Could not check the Markdown file');
+        currentFile.classList.toggle('callout', data.exists);
+        currentFile.classList.toggle('empty-state', !data.exists);
+        currentFile.replaceChildren();
+        const description = document.createElement('p');
+        description.textContent = data.exists
+          ? `File exists. Frontmatter status: ${data.status}. Site status: ${data.published ? 'Available' : 'Upcoming'}.`
+          : 'No Markdown file is stored for this topic.';
+        currentFile.append(description);
+        deleteButton.disabled = !data.exists;
+        if (viewLink) {
+          const href = data.published ? viewLink.dataset.publishedHref : viewLink.dataset.previewHref;
+          if (href) viewLink.href = href;
+          viewLink.textContent = data.published ? 'View published lesson' : 'Preview draft';
+          viewLink.hidden = !data.exists;
+        }
+      } catch (error) {
+        currentFile.classList.add('empty-state');
+        currentFile.textContent = `${errorMessage(error)}. Start the local file API with "npm run editor".`;
+      }
+    };
+
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      uploadButton && (uploadButton.disabled = !file);
+      if (!file || !fileSelection) return;
+      if (!file.name.toLowerCase().endsWith('.md')) {
+        fileSelection.textContent = 'Choose a file with a .md extension.';
+        fileInput.value = '';
+        if (uploadButton) uploadButton.disabled = true;
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        fileSelection.textContent = 'Markdown files must be smaller than 5 MB.';
+        fileInput.value = '';
+        if (uploadButton) uploadButton.disabled = true;
+        return;
+      }
+      fileSelection.textContent = `${file.name} selected (${Math.ceil(file.size / 1024)} KB).`;
+    });
+
+    uploadButton?.addEventListener('click', async () => {
+      const file = fileInput?.files?.[0];
+      if (!topicId || !file) return;
+      uploadButton.disabled = true;
+      showOperation('Uploading Markdown…');
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ topicId, content: await file.text() }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? 'Upload failed');
+        fileInput.value = '';
+        if (fileSelection) fileSelection.textContent = 'Select another .md file to replace this lesson.';
+        showOperation(`Saved as ${topicId}.md. Frontmatter status: ${data.status}; site status: ${data.published ? 'Available' : 'Upcoming'}.`);
+        await fetchLesson();
+      } catch (error) {
+        showOperation(errorMessage(error), true);
+      } finally {
+        uploadButton.disabled = !fileInput?.files?.length;
+      }
+    });
+
+    deleteButton?.addEventListener('click', async () => {
+      if (!topicId || !window.confirm(`Delete the Markdown file for ${topicId}?`)) return;
+      deleteButton.disabled = true;
+      showOperation('Deleting Markdown…');
+      try {
+        const response = await fetch(`${apiUrl}?topicId=${encodeURIComponent(topicId)}`, { method: 'DELETE' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error ?? 'Delete failed');
+        showOperation(`Deleted ${topicId}.md. The curriculum entry is unchanged.`);
+        await fetchLesson();
+      } catch (error) {
+        showOperation(errorMessage(error), true);
+      }
+    });
+
+    fetchLesson();
+  </script>
+</MainLayout>

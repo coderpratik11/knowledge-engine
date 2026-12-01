@@ -8,11 +8,13 @@ A public, responsive, content-first computer science and systems engineering kno
 
 No authentication, accounts, backend API, database, personal progress tracking, cross-device synchronization, automated grading, or AI chat.
 
+The local authoring utility is a development-only Markdown file manager. It has no password, binds to loopback, and can upload, replace, or delete topic Markdown only; it cannot change the curriculum JSON. It is not part of the production static site.
+
 ## User experience
 
 - Responsive desktop and mobile browser layouts.
 - Overview page with eight knowledge collections.
-- Curriculum page with full syllabus and explicit Available / Upcoming states.
+- Curriculum page with the full syllabus, **VIEW** links for published lessons, and **Upcoming** for unpublished topics.
 - Knowledge reader for published subjects.
 - Search across published subjects.
 - References page and project/about page.
@@ -22,16 +24,16 @@ No authentication, accounts, backend API, database, personal progress tracking, 
 
 A. Computer Architecture
 B. Operating Systems & Linux
-C. Computer Networking
+C. Networking
 D. Distributed Systems
 E. Cloud & Virtualization
 F. GPU & AI Infrastructure
-G. Large-Scale System Design
+G. System Design
 H. Engineering Practices & DevOps
 
-## Initial availability policy
+## Availability policy
 
-The first two subjects in each collection are marked `available`, for 16 initial reading pages. All remaining subjects are included in the curriculum metadata and shown as `upcoming`. Availability must be driven by metadata, not inferred from file presence alone. CI/content validation should be added before broader publishing.
+All 128 subjects begin as `upcoming`. A topic becomes `available` when a matching Markdown file exists and its frontmatter `status` is `reviewed` or `available`. Missing files and other statuses, including `draft`, remain `upcoming`. During development, local Markdown files can be previewed without changing publication status. The local manager does not edit the curriculum; its upload, replace, and delete operations affect only the Markdown file. Review the file and commit it to publish the change through GitHub Pages.
 
 ## Stack
 
@@ -45,7 +47,7 @@ The first two subjects in each collection are marked `available`, for 16 initial
 
 ## Content architecture
 
-`src/data/curriculum.ts` is the current typed syllabus source. Published reading pages live in `src/content/lessons/`. Keep each lesson independent of UI components so it remains portable if the site framework changes. Source citations belong in each lesson's Further Reading section; add precise chapter/section/page references whenever content is expanded.
+`src/data/curriculum.json` is the fixed syllabus source, normalized and typed by `src/data/curriculum.ts`. Reading pages live in `src/content/lessons/`, named after their topic IDs. A lesson's Markdown frontmatter controls publication state; the curriculum supplies its title and summary. Keep each lesson independent of UI components so it remains portable if the site framework changes. Source citations belong in each lesson's Further Reading section; add precise chapter/section/page references whenever content is expanded.
 
 ## Lesson editorial standard
 

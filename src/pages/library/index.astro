@@ -1,7 +1,12 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
-import { availableLessons } from '../../data/curriculum';
+import { getCollection } from 'astro:content';
+import { domains } from '../../data/curriculum';
+import { publishedLessonIds, publishedTopics } from '../../utils/lesson-publication';
 import { withBase } from '../../utils/paths';
+const entries = await getCollection('lessons');
+const publishedIds = publishedLessonIds(entries);
+const availableLessons = publishedTopics(domains, publishedIds);
 ---
 <MainLayout title="Knowledge Library" description="Browse published first-principles engineering lessons.">
   <div class="page-wrap">
@@ -9,12 +14,12 @@ import { withBase } from '../../utils/paths';
     <label class="search-box"><span>⌕</span><input id="lesson-search" type="search" placeholder="Search concepts, subjects, or domains…" aria-label="Search published lessons"/><kbd style="font:9px var(--mono);color:#778aa3">/</kbd></label>
     <p class="result-count" id="result-count">{availableLessons.length} PUBLISHED SUBJECTS</p>
     <div class="topic-list" id="lesson-results">
-      {availableLessons.map((lesson, index) => <a class="topic-row available lesson-result" data-search={`${lesson.title} ${lesson.summary} ${lesson.domain.title} ${lesson.domain.shortTitle}`.toLowerCase()} href={withBase(`library/${lesson.id}/`)}>
-        <div class="topic-number">{lesson.domain.code}.{String(lesson.domain.subjects.findIndex(t=>t.id===lesson.id)+1).padStart(2,'0')}</div>
-        <div><h3>{lesson.title}</h3><p>{lesson.domain.title} · {lesson.summary}</p></div><span class="topic-status available">READ ↗</span>
+      {availableLessons.map(({ topic, domain }) => <a class="topic-row available lesson-result" data-search={`${topic.title} ${topic.summary ?? ''} ${domain.title} ${domain.shortTitle}`.toLowerCase()} href={withBase(`library/${topic.id}/`)}>
+        <div class="topic-number">{topic.code}</div>
+        <div><h3>{topic.title}{topic.priority && <span title={topic.note ?? 'Priority topic'} aria-label="Priority topic" style="color:var(--green);margin-left:6px">✱</span>}</h3><p>{domain.title}{topic.summary ? ` · ${topic.summary}` : ''}</p></div><span class="topic-status available">READ ↗</span>
       </a>)}
     </div>
-    <div id="no-results" class="empty-state" hidden>No published subjects match that search. Try another term.</div>
+    <div id="no-results" class="empty-state" hidden>{availableLessons.length === 0 ? 'No lessons have been published yet.' : 'No published subjects match that search. Try another term.'}</div>
   </div>
   <script>
     const input = document.querySelector<HTMLInputElement>('#lesson-search');

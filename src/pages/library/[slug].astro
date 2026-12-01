@@ -1,40 +1,91 @@
 ---
 import MainLayout from '../../layouts/MainLayout.astro';
 import { getCollection, render } from 'astro:content';
-import { domains, availableLessons } from '../../data/curriculum';
+import { domains } from '../../data/curriculum';
+import { isPublishedLesson, publishedLessonIds, topicStatus } from '../../utils/lesson-publication';
 import { withBase } from '../../utils/paths';
 export async function getStaticPaths() {
   const entries = await getCollection('lessons');
-  return availableLessons.map((lesson) => {
-    const entry = entries.find((item) => item.id === lesson.id);
-    const domain = domains.find((item) => item.id === lesson.domain.id);
-    if (!entry || !domain) throw new Error(`Published lesson missing from content collection: ${lesson.id}`);
+  const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
+  const topicsById = new Map(domains.flatMap((domain) => domain.subjects.map((topic) => [topic.id, { topic, domain }] as const)));
+  const publishedIds = publishedLessonIds(entries);
+
+  for (const entry of entries.filter(isPublishedLesson)) {
+    if (!topicsById.has(entry.id)) throw new Error(`Published lesson is not in the curriculum: ${entry.id}`);
+  }
+
+  if (import.meta.env.DEV) {
+    return domains.flatMap((domain) => {
+      const domainWithStatuses = {
+        ...domain,
+        subjects: domain.subjects.map((topic) => ({
+          ...topic,
+          status: topicStatus(topic.id, publishedIds),
+        })),
+      };
+      return domain.subjects.map((topic) => ({
+        params: { slug: topic.id },
+        props: { lesson: topic, domain: domainWithStatuses, entry: entriesById.get(topic.id) },
+      }));
+    });
+  }
+
+  return entries.filter(isPublishedLesson).map((entry) => {
+    const topicEntry = topicsById.get(entry.id);
+    if (!topicEntry) throw new Error(`Published lesson is not in the curriculum: ${entry.id}`);
+    const domain = {
+      ...topicEntry.domain,
+      subjects: topicEntry.domain.subjects.map((topic) => ({
+        ...topic,
+        status: topicStatus(topic.id, publishedIds),
+      })),
+    };
+    const lesson = { ...topicEntry.topic, status: 'available' as const };
+    if (!entriesById.has(lesson.id)) throw new Error(`Published lesson missing from content collection: ${lesson.id}`);
     return { params: { slug: lesson.id }, props: { lesson, domain, entry } };
   });
 }
-const { lesson, domain, entry } = Astro.props;
-const { Content } = await render(entry);
+const { lesson, domain: initialDomain, entry: initialEntry } = Astro.props;
+const liveEntries = import.meta.env.DEV ? await getCollection('lessons') : undefined;
+const entry = import.meta.env.DEV
+  ? liveEntries?.find((candidate) => candidate.id === lesson.id)
+  : initialEntry;
+const publishedIds = liveEntries
+  ? publishedLessonIds(liveEntries)
+  : new Set(initialDomain.subjects.filter((topic) => topic.status === 'available').map((topic) => topic.id));
+const domain = {
+  ...initialDomain,
+  subjects: initialDomain.subjects.map((topic) => ({
+    ...topic,
+    status: topicStatus(topic.id, publishedIds),
+  })),
+};
+const isPublished = Boolean(entry && isPublishedLesson(entry));
+if (!isPublished) Astro.response.status = 404;
+const Content = isPublished && entry ? (await render(entry)).Content : null;
 const index = domain.subjects.findIndex((topic) => topic.id === lesson.id);
 const previous = domain.subjects[index - 1];
 const next = domain.subjects[index + 1];
 ---
-<MainLayout title={lesson.title} description={lesson.summary}>
+<MainLayout title={isPublished ? lesson.title : 'Not found'} description={lesson.summary ?? lesson.title}>
   <div class="page-wrap">
-    <div class="eyebrow"><a href={withBase('curriculum/')}>CURRICULUM</a><span>/</span><a href={withBase(`curriculum/#domain-${domain.code.toLowerCase()}`)}>{domain.title.toUpperCase()}</a><span>/</span> {domain.code}.{String(index+1).padStart(2,'0')}</div>
-    <div class="reader-grid" style="margin-top:20px">
-      <article class="article">
-        <div class="domain-meta"><span class="meta-chip">{domain.title}</span><span class="meta-chip">FOUNDATIONAL</span><span class="meta-chip">KNOWLEDGE READER</span></div>
-        <h1>{lesson.title}</h1>
-        <p class="lead">{lesson.summary}</p>
-        <div style="height:1px;background:var(--line);margin:23px 0"></div>
-        <Content />
-        <div class="callout"><span class="callout-mark">↗</span><p>Continue learning by explaining this concept without notes, reproducing the relevant mechanism, and investigating a practical example. This prototype does not record your personal progress.</p></div>
-        <div style="display:flex;justify-content:space-between;gap:10px;margin-top:25px;flex-wrap:wrap">
-          {previous ? <a class="btn" href={withBase(`library/${previous.id}/`)}>← {previous.title}</a> : <span></span>}
-          {next ? (next.status === 'available' ? <a class="btn btn-primary" href={withBase(`library/${next.id}/`)}>{next.title} →</a> : <span class="topic-status">NEXT: UPCOMING · {next.title}</span>) : <a class="btn" href={withBase('curriculum/')}>Back to curriculum ↗</a>}
-        </div>
-      </article>
-      <aside class="reader-aside"><h4>IN THIS COLLECTION</h4><nav>{domain.subjects.map((topic, i) => topic.status === 'available' ? <a href={withBase(`library/${topic.id}/`)} style={topic.id === lesson.id ? 'color:#c7f28a' : ''}>{i+1}. {topic.title}</a> : <span style="display:block;padding:7px 0;color:#61738a;font-size:10px">{i+1}. {topic.title} · Soon</span>)}</nav><div class="reading-note">{domain.outcome}</div></aside>
-    </div>
+    {isPublished ? <>
+      <div class="eyebrow"><a href={withBase('curriculum/')}>CURRICULUM</a><span>/</span><a href={withBase(`curriculum/#domain-${domain.code.toLowerCase()}`)}>{domain.title.toUpperCase()}</a><span>/</span> {lesson.code}</div>
+      <div class="reader-grid" style="margin-top:20px">
+        <article class="article">
+          <div class="domain-meta"><span class="meta-chip">{domain.title}</span><span class="meta-chip">FOUNDATIONAL</span><span class="meta-chip">KNOWLEDGE READER</span></div>
+          <h1>{lesson.title}</h1>
+          {lesson.summary && <p class="lead">{lesson.summary}</p>}
+          <div style="height:1px;background:var(--line);margin:23px 0"></div>
+          {Content && <Content />}
+          <div class="callout"><span class="callout-mark">↗</span><p>Continue learning by explaining this concept without notes, reproducing the relevant mechanism, and investigating a practical example. This prototype does not record your personal progress.</p></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:25px;flex-wrap:wrap">
+            {previous ? <a class="btn" href={withBase(`library/${previous.id}/`)}>← {previous.title}</a> : <span></span>}
+            {next ? (next.status === 'available' ? <a class="btn btn-primary" href={withBase(`library/${next.id}/`)}>{next.title} →</a> : <span class="topic-status">NEXT: UPCOMING · {next.title}</span>) : <a class="btn" href={withBase('curriculum/')}>Back to curriculum ↗</a>}
+          </div>
+        </article>
+        <aside class="reader-aside"><h4>IN THIS COLLECTION</h4><nav>{domain.subjects.map((topic) => topic.status === 'available' ? <a href={withBase(`library/${topic.id}/`)} style={topic.id === lesson.id ? 'color:#c7f28a' : ''}>{topic.code}. {topic.title}</a> : <span style="display:block;padding:7px 0;color:#61738a;font-size:10px">{topic.code}. {topic.title} · Soon</span>)}</nav><div class="reading-note">{domain.outcome}</div></aside>
+      </div>
+    </> : <section class="page-intro"><div class="eyebrow">404 · NOT IN THE KNOWLEDGE MAP</div><h1>Page not found.</h1><p class="lead">This lesson has not been published. It may be a draft, or the address may be incorrect.</p><div class="hero-actions"><a class="btn btn-primary" href={withBase('curriculum/')}>Explore curriculum</a></div></section>}
   </div>
 </MainLayout>

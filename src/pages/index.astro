@@ -1,8 +1,13 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { domains, publishedCount, totalCount } from '../data/curriculum';
+import { getCollection } from 'astro:content';
+import { domains, totalCount } from '../data/curriculum';
+import { publishedLessonIds } from '../utils/lesson-publication';
 import { withBase } from '../utils/paths';
-const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((topic) => topic.status === 'available').length;
+const entries = await getCollection('lessons');
+const publishedIds = publishedLessonIds(entries);
+const publishedCount = domains.reduce((count, domain) => count + domain.subjects.filter((topic) => publishedIds.has(topic.id)).length, 0);
+const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((topic) => publishedIds.has(topic.id)).length;
 ---
 <MainLayout title="Overview" description="A first-principles knowledge library for computer science and systems engineering.">
   <div class="page-wrap">
@@ -30,7 +35,7 @@ const topicCount = (domain: typeof domains[number]) => domain.subjects.filter((t
     </section>
     <section class="feature-grid">
       <div class="feature-panel"><div class="eyebrow">HOW TO USE THIS LIBRARY</div><h3 style="margin-top:11px">Learn the mechanism, not the vocabulary.</h3><p>Each published subject is developed as a sequence of readable lessons. Start with the problem a mechanism solves, build a mental model, then inspect how it works and where it matters in real systems.</p><div class="feature-list"><div><span class="check">✓</span> First-principles explanations</div><div><span class="check">✓</span> Diagrams, examples, and engineering context</div><div><span class="check">✓</span> Practical investigations and knowledge checks</div></div></div>
-      <div class="feature-panel"><div class="eyebrow">CONTENT STATUS</div><h3 style="margin-top:11px">A complete map. A growing library.</h3><p>The full syllabus is visible from the beginning. The first two subjects in each collection are being developed for the prototype; later subjects remain discoverable and clearly marked as upcoming.</p><div class="callout"><span class="callout-mark">✳</span><p>This is a public educational resource. It does not require an account and does not collect personal learning progress.</p></div></div>
+      <div class="feature-panel"><div class="eyebrow">CONTENT STATUS</div><h3 style="margin-top:11px">A complete map. A growing library.</h3><p>The full syllabus is visible from the beginning. Lessons are published as their Markdown content is written and reviewed; all other topics remain marked as upcoming.</p><div class="callout"><span class="callout-mark">✳</span><p>This is a public educational resource. It does not require an account and does not collect personal learning progress.</p></div></div>
     </section>
   </div>
 </MainLayout>

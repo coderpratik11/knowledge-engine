@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { domains } from '../data/curriculum';
 import { withBase } from '../utils/paths';
 const { title = 'Knowledge Engine', description = 'A first-principles engineering knowledge library.' } = Astro.props;
 const homePath = withBase('');
@@ -34,7 +35,7 @@ const nav = [
         </nav>
         <div class="side-label domains-label">KNOWLEDGE DOMAINS</div>
         <nav class="domain-mini-nav" aria-label="Knowledge domains">
-          {['Computer Architecture','Operating Systems','Networking','Distributed Systems','Cloud & Virtualization','GPU & AI Infrastructure','System Design','Engineering Practices'].map((name, i) => <a href={withBase(`curriculum/#domain-${String.fromCharCode(97+i)}`)}><span class="domain-code">{String.fromCharCode(65+i)}</span><span>{name}</span></a>)}
+          {domains.map((domain) => <a href={withBase(`curriculum/#domain-${domain.code.toLowerCase()}`)}><span class="domain-code">{domain.code}</span><span>{domain.shortTitle}</span></a>)}
         </nav>
         <div class="sidebar-bottom"><span class="status-dot"></span><span>PUBLIC KNOWLEDGE LIBRARY</span><small>PROTOTYPE · v0.1</small></div>
       </aside>

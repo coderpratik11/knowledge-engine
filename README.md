@@ -5,8 +5,8 @@ A public, responsive, content-first Computer Science and Systems Engineering kno
 ## Prototype scope
 
 - Eight knowledge collections with complete syllabus outlines.
-- First two topics in each collection are published as reading pages.
-- Remaining topics are visible and labelled **Upcoming**.
+- 128 syllabus topics across eight knowledge collections.
+- Published topics show a **VIEW** link; other syllabus topics show **Upcoming**.
 - No login, user accounts, backend, database, or personal progress tracking.
 - Static Astro output hosted on GitHub Pages.
 
@@ -18,6 +18,16 @@ Requires Node.js 22 or later.
 npm install
 npm run dev
 ```
+
+To manage lesson Markdown from the curriculum page, start the local file API in a second terminal:
+
+```bash
+npm run editor
+```
+
+Open the site at `http://localhost:4321/knowledge-engine/curriculum/`. Published topics show a **VIEW** link to the lesson. Draft files show **PREVIEW**, which opens a local preview without publishing. Use **Upload .MD** or **Manage .MD** to upload, replace, or delete a topic's file. The selected filename is not important: it is copied to `src/content/lessons/<topic-id>.md`, and the original file is left unchanged. This tool cannot create, edit, or delete curriculum sections or topics. It has no password and the file API binds only to `127.0.0.1`; it is available only during local development and is not included in the GitHub Pages site.
+
+Uploads change your local working tree. To publish them on GitHub Pages, review and commit the Markdown file, then push the commit to `main`. The curriculum JSON remains unchanged.
 
 ## Build
 
@@ -38,7 +48,7 @@ The content is public. Do not add credentials, private notes, tokens, or persona
 
 ## Content conventions
 
-Curriculum metadata lives in `src/data/curriculum.ts`. Published lessons live in `src/content/lessons/` as Markdown or MDX. Curriculum entries are deliberately separate from the content so upcoming topics can be displayed before their reading material is written.
+Curriculum metadata lives in `src/data/curriculum.json` and is fixed by the local Markdown manager. Lessons live in `src/content/lessons/` as Markdown, with a filename matching the topic ID. The curriculum supplies the topic title and summary; the Markdown file supplies lesson content and publication status. A file with frontmatter `status: reviewed` or `status: available` is published. Missing files and all other statuses, including `draft`, remain Upcoming. To publish, review the lesson and set its frontmatter status to `reviewed` (or `available`); to unpublish, set it to `draft` or delete it.
 
 ## Publishing guide
 

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "editor": "node scripts/content-editor.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check"

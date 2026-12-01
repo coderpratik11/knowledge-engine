@@ -1,0 +1,895 @@
+[
+  {
+    "id": "computer-architecture",
+    "code": "A",
+    "title": "Computer Architecture",
+    "shortTitle": "Architecture",
+    "icon": "◈",
+    "description": "Understand processor execution, memory systems, interconnects, and the hardware constraints that shape software performance.",
+    "outcome": "Explain and investigate the interaction between processor execution, memory, and I/O.",
+    "subjects": [
+      {
+        "id": "a01-out-of-order-execution",
+        "code": "A01",
+        "title": "Out-of-order execution, ROB and pipeline hazards",
+        "status": "upcoming"
+      },
+      {
+        "id": "a02-branch-prediction-speculation-cost",
+        "code": "A02",
+        "title": "Branch prediction and speculation cost",
+        "status": "upcoming"
+      },
+      {
+        "id": "a03-cache-organization",
+        "code": "A03",
+        "title": "Cache organization: indexing, associativity, replacement",
+        "status": "upcoming"
+      },
+      {
+        "id": "a04-cache-coherence-false-sharing",
+        "code": "A04",
+        "title": "Cache coherence (MESI/MOESI) and false sharing",
+        "status": "upcoming"
+      },
+      {
+        "id": "a05-memory-consistency-atomics-fences",
+        "code": "A05",
+        "title": "Memory consistency, atomics and fences",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Merged old A05 and A06"
+      },
+      {
+        "id": "a06-address-translation",
+        "code": "A06",
+        "title": "Address translation: page walks, TLB, huge pages, PCID",
+        "status": "upcoming"
+      },
+      {
+        "id": "a07-dram-ecc-rowhammer",
+        "code": "A07",
+        "title": "DRAM organization, ECC and Rowhammer",
+        "status": "upcoming"
+      },
+      {
+        "id": "a08-prefetching-memory-level-parallelism",
+        "code": "A08",
+        "title": "Prefetching and memory-level parallelism",
+        "status": "upcoming"
+      },
+      {
+        "id": "a09-numa-topology-interconnects-placement",
+        "code": "A09",
+        "title": "NUMA topology, interconnects and placement",
+        "status": "upcoming"
+      },
+      {
+        "id": "a10-simd-vectorization-limits",
+        "code": "A10",
+        "title": "SIMD and vectorization limits",
+        "status": "upcoming"
+      },
+      {
+        "id": "a11-pmu-top-down-roofline",
+        "code": "A11",
+        "title": "PMU counters, top-down analysis and roofline",
+        "status": "upcoming"
+      },
+      {
+        "id": "a12-ssd-nvme-internals",
+        "code": "A12",
+        "title": "SSD/NVMe internals: FTL, queues, write amplification",
+        "status": "upcoming",
+        "priority": true,
+        "note": "New; B, D and E depend on it"
+      },
+      {
+        "id": "a13-pcie-tlp-credits-ordering-topology",
+        "code": "A13",
+        "title": "PCIe: TLPs, credits, ordering and topology",
+        "status": "upcoming"
+      },
+      {
+        "id": "a14-dma-iommu-ats",
+        "code": "A14",
+        "title": "DMA, IOMMU and ATS",
+        "status": "upcoming"
+      },
+      {
+        "id": "a15-interrupts-msix-apic-moderation-steering",
+        "code": "A15",
+        "title": "Interrupts: MSI-X, APIC, moderation and steering",
+        "status": "upcoming"
+      },
+      {
+        "id": "a16-side-channels-confidential-computing",
+        "code": "A16",
+        "title": "Side channels, SGX/SEV and confidential computing",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "operating-systems",
+    "code": "B",
+    "title": "Operating Systems & Linux",
+    "shortTitle": "OS & Linux",
+    "icon": "▣",
+    "description": "Study Linux task execution, syscalls, scheduling, memory management, tracing, storage, and isolation.",
+    "outcome": "Investigate and diagnose process, memory, scheduling, storage, and kernel behaviour on Linux.",
+    "subjects": [
+      {
+        "id": "b01-task-lifecycle",
+        "code": "B01",
+        "title": "Task lifecycle: clone, exec and task_struct",
+        "status": "upcoming"
+      },
+      {
+        "id": "b02-syscall-path",
+        "code": "B02",
+        "title": "Syscall path, vDSO and seccomp",
+        "status": "upcoming"
+      },
+      {
+        "id": "b03-tracing-perf-ftrace-kprobes-ebpf",
+        "code": "B03",
+        "title": "Tracing: perf, ftrace, kprobes and eBPF",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up from B16 so every later lab can use it"
+      },
+      {
+        "id": "b04-cfs-eevdf-scheduling",
+        "code": "B04",
+        "title": "CFS/EEVDF scheduling and wakeup latency",
+        "status": "upcoming"
+      },
+      {
+        "id": "b05-rt-scheduling-priority-inversion",
+        "code": "B05",
+        "title": "RT scheduling, priority inversion and CPU cgroup throttling",
+        "status": "upcoming"
+      },
+      {
+        "id": "b06-kernel-timekeeping",
+        "code": "B06",
+        "title": "Kernel timekeeping: clocksources, hrtimers and clock discipline",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up; scheduling depends on timers"
+      },
+      {
+        "id": "b07-vmas-page-faults-copy-on-write",
+        "code": "B07",
+        "title": "VMAs, page-fault handling and copy-on-write",
+        "status": "upcoming"
+      },
+      {
+        "id": "b08-buddy-slab-allocators",
+        "code": "B08",
+        "title": "Buddy/slab allocators, fragmentation, compaction and THP",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Placed before reclaim"
+      },
+      {
+        "id": "b09-page-cache-writeback",
+        "code": "B09",
+        "title": "Page cache, writeback and dirty throttling",
+        "status": "upcoming"
+      },
+      {
+        "id": "b10-reclaim-oom-memory-cgroups-psi",
+        "code": "B10",
+        "title": "Reclaim, OOM killer, memory cgroups and PSI",
+        "status": "upcoming"
+      },
+      {
+        "id": "b11-kernel-synchronization",
+        "code": "B11",
+        "title": "Kernel synchronization: spinlocks, RCU and lockdep",
+        "status": "upcoming"
+      },
+      {
+        "id": "b12-deadlock-livelock-diagnosis",
+        "code": "B12",
+        "title": "Deadlock, livelock and live diagnosis",
+        "status": "upcoming"
+      },
+      {
+        "id": "b13-vfs-fd-tables-epoll",
+        "code": "B13",
+        "title": "VFS, fd tables, epoll and fd exhaustion",
+        "status": "upcoming"
+      },
+      {
+        "id": "b14-block-layer",
+        "code": "B14",
+        "title": "Block layer, blk-mq and io_uring",
+        "status": "upcoming"
+      },
+      {
+        "id": "b15-filesystem-journaling-crash-consistency",
+        "code": "B15",
+        "title": "Filesystem journaling, crash consistency and fsync semantics",
+        "status": "upcoming"
+      },
+      {
+        "id": "b16-namespaces-cgroups-capabilities",
+        "code": "B16",
+        "title": "Namespaces, cgroups v2 and capability boundaries",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "networking",
+    "code": "C",
+    "title": "Networking",
+    "shortTitle": "Networking",
+    "icon": "⌁",
+    "description": "Follow packets through Linux, network fabrics, transports, overlays, and modern data-center networks.",
+    "outcome": "Trace packet delivery and diagnose performance, routing, transport, and network security behaviour.",
+    "subjects": [
+      {
+        "id": "c01-l2-fabrics",
+        "code": "C01",
+        "title": "L2 fabrics: switching, VLANs, LACP hashing and loop control",
+        "status": "upcoming"
+      },
+      {
+        "id": "c02-forwarding-fib-lpm-ecmp",
+        "code": "C02",
+        "title": "Forwarding: FIB, LPM and ECMP",
+        "status": "upcoming"
+      },
+      {
+        "id": "c03-asymmetric-routing-policy-routing",
+        "code": "C03",
+        "title": "Asymmetric routing, rp_filter and policy routing",
+        "status": "upcoming"
+      },
+      {
+        "id": "c04-nat-conntrack-source-ip",
+        "code": "C04",
+        "title": "NAT, conntrack and source-IP preservation",
+        "status": "upcoming"
+      },
+      {
+        "id": "c05-mtu-pmtud-mss-black-holes",
+        "code": "C05",
+        "title": "MTU, PMTUD, MSS clamping and black holes",
+        "status": "upcoming"
+      },
+      {
+        "id": "c06-linux-packet-path",
+        "code": "C06",
+        "title": "Linux packet path: sk_buff, socket buffers and qdiscs",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved before TCP"
+      },
+      {
+        "id": "c07-tcp-state-machine",
+        "code": "C07",
+        "title": "TCP state machine, SYN/accept queues and TIME_WAIT",
+        "status": "upcoming"
+      },
+      {
+        "id": "c08-loss-recovery",
+        "code": "C08",
+        "title": "Loss recovery: RTO, SACK and RACK",
+        "status": "upcoming"
+      },
+      {
+        "id": "c09-congestion-control",
+        "code": "C09",
+        "title": "Congestion control: CUBIC, BBR, bufferbloat and AQM",
+        "status": "upcoming"
+      },
+      {
+        "id": "c10-nic-internals",
+        "code": "C10",
+        "title": "NIC internals: rings, RSS, offloads and XDP",
+        "status": "upcoming"
+      },
+      {
+        "id": "c11-kernel-bypass",
+        "code": "C11",
+        "title": "Kernel bypass: DPDK, AF_XDP and busy polling",
+        "status": "upcoming"
+      },
+      {
+        "id": "c12-udp-quic-transport-design",
+        "code": "C12",
+        "title": "UDP, QUIC and transport design",
+        "status": "upcoming"
+      },
+      {
+        "id": "c13-load-balancing-anycast-maglev",
+        "code": "C13",
+        "title": "L4/L7 load balancing, anycast and Maglev hashing",
+        "status": "upcoming"
+      },
+      {
+        "id": "c14-overlays-clos-fabrics",
+        "code": "C14",
+        "title": "Overlays and Clos fabrics: VXLAN, EVPN, Geneve and OVS",
+        "status": "upcoming"
+      },
+      {
+        "id": "c15-rdma-rocev2",
+        "code": "C15",
+        "title": "RDMA and RoCEv2: verbs, PFC, ECN and DCQCN",
+        "status": "upcoming"
+      },
+      {
+        "id": "c16-network-security",
+        "code": "C16",
+        "title": "Network security: TLS 1.3, IPsec/WireGuard and nftables",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "distributed-systems",
+    "code": "D",
+    "title": "Distributed Systems",
+    "shortTitle": "Distributed Systems",
+    "icon": "⟁",
+    "description": "Reason about time, failures, consistency, storage, replication, transactions, and distributed protocols.",
+    "outcome": "Design and evaluate distributed systems under uncertainty, partial failure, and changing workloads.",
+    "subjects": [
+      {
+        "id": "d01-system-models-failure-modes",
+        "code": "D01",
+        "title": "System models: failure modes, timing assumptions and FLP",
+        "status": "upcoming"
+      },
+      {
+        "id": "d02-causality-clocks-crdts",
+        "code": "D02",
+        "title": "Causality: Lamport and vector clocks, CRDTs",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Placed before physical clocks"
+      },
+      {
+        "id": "d03-physical-clocks",
+        "code": "D03",
+        "title": "Physical clocks: skew, NTP/PTP, HLC and TrueTime",
+        "status": "upcoming"
+      },
+      {
+        "id": "d04-failure-detection",
+        "code": "D04",
+        "title": "Failure detection: phi-accrual and gray failure",
+        "status": "upcoming"
+      },
+      {
+        "id": "d05-consistency-models-verification",
+        "code": "D05",
+        "title": "Consistency models and Jepsen-style verification",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up; replication needs a target guarantee"
+      },
+      {
+        "id": "d06-storage-engines",
+        "code": "D06",
+        "title": "Storage engines: LSM vs B-tree, WAL and compaction",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up; the Raft log builds on it"
+      },
+      {
+        "id": "d07-replication-primary-backup-chain-quorum",
+        "code": "D07",
+        "title": "Replication: primary-backup, chain and quorum",
+        "status": "upcoming"
+      },
+      {
+        "id": "d08-paxos",
+        "code": "D08",
+        "title": "Paxos and its variants",
+        "status": "upcoming"
+      },
+      {
+        "id": "d09-raft",
+        "code": "D09",
+        "title": "Raft: elections, log compaction and membership change",
+        "status": "upcoming"
+      },
+      {
+        "id": "d10-split-brain-leases-fencing",
+        "code": "D10",
+        "title": "Split brain, leases and fencing tokens",
+        "status": "upcoming"
+      },
+      {
+        "id": "d11-distributed-transactions",
+        "code": "D11",
+        "title": "Distributed transactions: 2PC, Percolator and Spanner",
+        "status": "upcoming"
+      },
+      {
+        "id": "d12-idempotency-delivery-semantics",
+        "code": "D12",
+        "title": "Idempotency, delivery semantics and duplicate execution",
+        "status": "upcoming"
+      },
+      {
+        "id": "d13-partitioning-consistent-hashing",
+        "code": "D13",
+        "title": "Partitioning, consistent hashing and rebalancing",
+        "status": "upcoming"
+      },
+      {
+        "id": "d14-gossip-membership-anti-entropy",
+        "code": "D14",
+        "title": "Gossip, membership and anti-entropy",
+        "status": "upcoming"
+      },
+      {
+        "id": "d15-replicated-logs-streaming",
+        "code": "D15",
+        "title": "Replicated logs and streaming (Kafka-class)",
+        "status": "upcoming"
+      },
+      {
+        "id": "d16-protocol-modeling-tla",
+        "code": "D16",
+        "title": "Protocol modeling: TLA+ and deterministic simulation testing",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "cloud-virtualization",
+    "code": "E",
+    "title": "Cloud & Virtualization",
+    "shortTitle": "Cloud & Virtualization",
+    "icon": "☁",
+    "description": "Explore hypervisors, virtual devices, storage, networking, containers, and cloud control planes.",
+    "outcome": "Explain how virtualized infrastructure allocates resources, provides isolation, and handles failure.",
+    "subjects": [
+      {
+        "id": "e01-cpu-virtualization",
+        "code": "E01",
+        "title": "CPU virtualization: VMX, EPT and VM exits",
+        "status": "upcoming"
+      },
+      {
+        "id": "e02-kvm-qemu-architecture",
+        "code": "E02",
+        "title": "KVM/QEMU architecture: vCPU threads and memory slots",
+        "status": "upcoming"
+      },
+      {
+        "id": "e03-memory-virtualization",
+        "code": "E03",
+        "title": "Memory virtualization: ballooning, KSM, hugepages and overcommit",
+        "status": "upcoming"
+      },
+      {
+        "id": "e04-virtio-vhost",
+        "code": "E04",
+        "title": "Virtio and vhost: virtqueues, vhost-net and vhost-user",
+        "status": "upcoming"
+      },
+      {
+        "id": "e05-passthrough-vfio-sriov",
+        "code": "E05",
+        "title": "Passthrough: VFIO, SR-IOV and IOMMU groups",
+        "status": "upcoming"
+      },
+      {
+        "id": "e06-numa-cpu-pinning-steal-time",
+        "code": "E06",
+        "title": "NUMA, CPU pinning, steal time and noisy neighbours",
+        "status": "upcoming"
+      },
+      {
+        "id": "e07-image-formats-backing-chains-cache-modes",
+        "code": "E07",
+        "title": "Image formats, backing chains and cache modes",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Swapped with live migration"
+      },
+      {
+        "id": "e08-live-migration",
+        "code": "E08",
+        "title": "Live migration: pre-copy, post-copy and dirty tracking",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Swapped with image formats"
+      },
+      {
+        "id": "e09-ceph-core",
+        "code": "E09",
+        "title": "Ceph core: RADOS, CRUSH, PGs and BlueStore",
+        "status": "upcoming"
+      },
+      {
+        "id": "e10-ceph-failure-handling",
+        "code": "E10",
+        "title": "Ceph failure handling: peering, backfill, scrub and recovery throttling",
+        "status": "upcoming"
+      },
+      {
+        "id": "e11-virtual-networking",
+        "code": "E11",
+        "title": "Virtual networking: bridges, OVS, security groups and VXLAN",
+        "status": "upcoming"
+      },
+      {
+        "id": "e12-container-runtimes",
+        "code": "E12",
+        "title": "Container runtimes: runc, containerd, gVisor, Kata and Firecracker",
+        "status": "upcoming"
+      },
+      {
+        "id": "e13-reconciliation-loops",
+        "code": "E13",
+        "title": "Reconciliation loops: level vs edge triggering and controller design",
+        "status": "upcoming"
+      },
+      {
+        "id": "e14-kubernetes-internals",
+        "code": "E14",
+        "title": "Kubernetes internals: API server, etcd, scheduler, kubelet, CNI and CSI",
+        "status": "upcoming"
+      },
+      {
+        "id": "e15-iaas-orchestration",
+        "code": "E15",
+        "title": "IaaS orchestration: CloudStack/OpenStack job queues, placement and accounting",
+        "status": "upcoming"
+      },
+      {
+        "id": "e16-multi-tenant-isolation",
+        "code": "E16",
+        "title": "Multi-tenant isolation, quotas, fair-share and confidential VMs",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "gpu-ai-infrastructure",
+    "code": "F",
+    "title": "GPU & AI Infrastructure",
+    "shortTitle": "GPU & AI Infrastructure",
+    "icon": "▤",
+    "description": "Understand GPU execution, memory, performance, distributed training, inference, and accelerator clusters.",
+    "outcome": "Investigate GPU performance and design reliable, efficient AI infrastructure.",
+    "subjects": [
+      {
+        "id": "f01-gpu-architecture",
+        "code": "F01",
+        "title": "GPU architecture: SMs, warps, SIMT and memory hierarchy",
+        "status": "upcoming"
+      },
+      {
+        "id": "f02-cuda-execution",
+        "code": "F02",
+        "title": "CUDA execution: streams, occupancy and async behaviour",
+        "status": "upcoming"
+      },
+      {
+        "id": "f03-gpu-memory",
+        "code": "F03",
+        "title": "GPU memory: HBM, allocators, fragmentation and OOM",
+        "status": "upcoming"
+      },
+      {
+        "id": "f04-profiling-roofline-nsight",
+        "code": "F04",
+        "title": "Profiling: roofline and Nsight-driven analysis",
+        "status": "upcoming"
+      },
+      {
+        "id": "f05-kernel-fusion-tiling-flashattention",
+        "code": "F05",
+        "title": "Kernel fusion, tiling and FlashAttention",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Split from old F12"
+      },
+      {
+        "id": "f06-pcie-nvlink-nvswitch-topology",
+        "code": "F06",
+        "title": "PCIe, NVLink/NVSwitch topology and P2P",
+        "status": "upcoming"
+      },
+      {
+        "id": "f07-gpudirect-rdma-nccl",
+        "code": "F07",
+        "title": "GPUDirect RDMA and NCCL collective algorithms",
+        "status": "upcoming"
+      },
+      {
+        "id": "f08-input-pipeline-starvation",
+        "code": "F08",
+        "title": "Input-pipeline starvation and CPU-GPU overlap",
+        "status": "upcoming"
+      },
+      {
+        "id": "f09-parallelism-data-tensor-pipeline",
+        "code": "F09",
+        "title": "Parallelism: data, tensor, pipeline, ZeRO and FSDP",
+        "status": "upcoming"
+      },
+      {
+        "id": "f10-training-reliability",
+        "code": "F10",
+        "title": "Training reliability: stragglers, checkpointing and XID/ECC faults",
+        "status": "upcoming"
+      },
+      {
+        "id": "f11-transformer-inference-mechanics",
+        "code": "F11",
+        "title": "Transformer inference mechanics: prefill, decode and KV cache",
+        "status": "upcoming"
+      },
+      {
+        "id": "f12-quantization-low-precision-numerics",
+        "code": "F12",
+        "title": "Quantization and low-precision numerics",
+        "status": "upcoming",
+        "priority": true
+      },
+      {
+        "id": "f13-serving-systems",
+        "code": "F13",
+        "title": "Serving systems: continuous batching and PagedAttention",
+        "status": "upcoming"
+      },
+      {
+        "id": "f14-distributed-inference",
+        "code": "F14",
+        "title": "Distributed inference: expert/tensor parallelism, tail latency and speculative decoding",
+        "status": "upcoming"
+      },
+      {
+        "id": "f15-gpu-sharing-cluster-scheduling",
+        "code": "F15",
+        "title": "GPU sharing and cluster scheduling: MIG, MPS, device plugins, gang and topology-aware",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Merged old F14 and F15"
+      },
+      {
+        "id": "f16-ai-fabrics",
+        "code": "F16",
+        "title": "AI fabrics: rail-optimized design, InfiniBand vs RoCE and DCGM observability",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "system-design",
+    "code": "G",
+    "title": "System Design",
+    "shortTitle": "System Design",
+    "icon": "⌘",
+    "description": "Use quantitative reasoning, reliability principles, and architectural patterns to design large-scale systems.",
+    "outcome": "Design systems that meet explicit performance, reliability, and operational requirements.",
+    "subjects": [
+      {
+        "id": "g01-queueing-theory-littles-law",
+        "code": "G01",
+        "title": "Queueing theory, Little's law and the utilization-latency curve",
+        "status": "upcoming"
+      },
+      {
+        "id": "g02-tail-latency",
+        "code": "G02",
+        "title": "Tail latency: percentiles, coordinated omission and hedging",
+        "status": "upcoming"
+      },
+      {
+        "id": "g03-observability-slos-error-budgets",
+        "code": "G03",
+        "title": "Observability: SLOs, error budgets, tracing and cardinality",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up; measure before designing for failure"
+      },
+      {
+        "id": "g04-timeouts-deadlines-retries",
+        "code": "G04",
+        "title": "Timeouts, deadlines, retries and circuit breakers",
+        "status": "upcoming"
+      },
+      {
+        "id": "g05-load-shedding-backpressure",
+        "code": "G05",
+        "title": "Load shedding, backpressure and admission control",
+        "status": "upcoming"
+      },
+      {
+        "id": "g06-cascading-metastable-failures",
+        "code": "G06",
+        "title": "Cascading and metastable failures",
+        "status": "upcoming"
+      },
+      {
+        "id": "g07-hot-partitions-key-skew",
+        "code": "G07",
+        "title": "Hot partitions, key skew and shard design",
+        "status": "upcoming"
+      },
+      {
+        "id": "g08-caching-stampedes-invalidation",
+        "code": "G08",
+        "title": "Caching: stampedes, invalidation and consistency",
+        "status": "upcoming"
+      },
+      {
+        "id": "g09-capacity-planning-load-testing",
+        "code": "G09",
+        "title": "Capacity planning and load-test methodology",
+        "status": "upcoming"
+      },
+      {
+        "id": "g10-indexes-query-plans-replication-lag",
+        "code": "G10",
+        "title": "Indexes, query plans, replication lag and isolation anomalies",
+        "status": "upcoming"
+      },
+      {
+        "id": "g11-async-architectures",
+        "code": "G11",
+        "title": "Async architectures: outbox, sagas and event sourcing",
+        "status": "upcoming"
+      },
+      {
+        "id": "g12-api-design",
+        "code": "G12",
+        "title": "API design: versioning, rate limiting and idempotency keys",
+        "status": "upcoming"
+      },
+      {
+        "id": "g13-multi-region-design",
+        "code": "G13",
+        "title": "Multi-region design: failover, RTO/RPO and geo-replication",
+        "status": "upcoming"
+      },
+      {
+        "id": "g14-autoscaling-control-theory",
+        "code": "G14",
+        "title": "Autoscaling control theory and cost-efficiency models",
+        "status": "upcoming"
+      },
+      {
+        "id": "g15-resilience-testing",
+        "code": "G15",
+        "title": "Resilience testing: chaos engineering and failure-mode analysis",
+        "status": "upcoming"
+      },
+      {
+        "id": "g16-capstone-postmortems-adrs",
+        "code": "G16",
+        "title": "Capstone: public postmortems and architecture decision records",
+        "status": "upcoming"
+      }
+    ]
+  },
+  {
+    "id": "engineering-practices",
+    "code": "H",
+    "title": "Engineering Practices & DevOps",
+    "shortTitle": "Engineering & DevOps",
+    "icon": "⌁",
+    "description": "Build reliable engineering workflows through systems programming, testing, reproducible builds, delivery, and operations.",
+    "outcome": "Develop, test, ship, and operate software and infrastructure with repeatable engineering practices.",
+    "subjects": [
+      {
+        "id": "h01-git-object-model-branching-strategy",
+        "code": "H01",
+        "title": "Git object model and branching strategy",
+        "status": "upcoming"
+      },
+      {
+        "id": "h02-production-linux",
+        "code": "H02",
+        "title": "Production Linux: systemd, boot, logging and kernel parameters",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up"
+      },
+      {
+        "id": "h03-go-cpp-engineering",
+        "code": "H03",
+        "title": "Go and C++ engineering: concurrency, memory model, profiling and ABI",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up so every lab has these foundations"
+      },
+      {
+        "id": "h04-benchmarking-statistics-regression",
+        "code": "H04",
+        "title": "Benchmarking statistics and regression detection",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up"
+      },
+      {
+        "id": "h05-testing-property-based-fuzzing",
+        "code": "H05",
+        "title": "Testing: property-based, fuzzing and integration strategy",
+        "status": "upcoming",
+        "priority": true,
+        "note": "Moved up"
+      },
+      {
+        "id": "h06-hermetic-reproducible-builds",
+        "code": "H06",
+        "title": "Hermetic and reproducible builds (Bazel, Nix)",
+        "status": "upcoming"
+      },
+      {
+        "id": "h07-dependency-resolution",
+        "code": "H07",
+        "title": "Dependency resolution: SAT solving, diamond conflicts and lockfiles",
+        "status": "upcoming"
+      },
+      {
+        "id": "h08-oci-images",
+        "code": "H08",
+        "title": "OCI images: layers, content addressing and registries",
+        "status": "upcoming"
+      },
+      {
+        "id": "h09-cicd-pipeline-design",
+        "code": "H09",
+        "title": "CI/CD pipeline design and failure isolation",
+        "status": "upcoming"
+      },
+      {
+        "id": "h10-rollout-mechanics",
+        "code": "H10",
+        "title": "Rolling, blue-green and canary rollout mechanics",
+        "status": "upcoming"
+      },
+      {
+        "id": "h11-rollback-safety",
+        "code": "H11",
+        "title": "Rollback safety: expand/contract migrations and feature flags",
+        "status": "upcoming"
+      },
+      {
+        "id": "h12-configuration-drift",
+        "code": "H12",
+        "title": "Configuration drift: IaC, Terraform state and GitOps",
+        "status": "upcoming"
+      },
+      {
+        "id": "h13-immutable-infrastructure",
+        "code": "H13",
+        "title": "Immutable infrastructure and image-based fleets",
+        "status": "upcoming"
+      },
+      {
+        "id": "h14-supply-chain-security",
+        "code": "H14",
+        "title": "Supply-chain security: SBOM, SLSA and Sigstore",
+        "status": "upcoming"
+      },
+      {
+        "id": "h15-incident-response-debugging",
+        "code": "H15",
+        "title": "Incident response and debugging methodology",
+        "status": "upcoming"
+      },
+      {
+        "id": "h16-fleet-change-management",
+        "code": "H16",
+        "title": "Fleet change management: kernel and firmware upgrades",
+        "status": "upcoming"
+      }
+    ]
+  }
+]

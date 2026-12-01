@@ -1,11 +1,13 @@
-import { withBase } from '../utils/paths';
+import curriculumData from './curriculum.json';
 
 export type Topic = {
   id: string;
+  code: string;
   title: string;
-  summary: string;
+  summary?: string;
   status: 'available' | 'upcoming';
-  path?: string;
+  priority?: boolean;
+  note?: string;
 };
 
 export type Domain = {
@@ -19,224 +21,22 @@ export type Domain = {
   subjects: Topic[];
 };
 
-const topics = (items: Array<[string, string, string]>, available = 2): Topic[] =>
-  items.map(([id, title, summary], index) => ({
-    id,
-    title,
-    summary,
-    status: index < available ? 'available' : 'upcoming',
-    path: index < available ? withBase(`library/${id}/`) : undefined,
-  }));
+type RawTopic = Omit<Topic, 'status'> & { status: string };
+type RawDomain = Omit<Domain, 'subjects'> & { subjects: RawTopic[] };
 
-export const domains: Domain[] = [
-  {
-    id: 'computer-architecture', code: 'A', title: 'Computer Architecture', shortTitle: 'Architecture', icon: '◈',
-    description: 'Understand the physical machine: how information is represented, instructions execute, and hardware resources shape software performance.',
-    outcome: 'Explain and investigate the interaction between processor execution, memory, and I/O.',
-    subjects: topics([
-      ['number-systems', 'Number Systems', 'Binary, decimal, hexadecimal, positional notation, and conversions.'],
-      ['data-representation', 'Data Representation', 'Bits, bytes, character encodings, integer formats, and the limits of representation.'],
-      ['integer-arithmetic', 'Integer Arithmetic', 'Binary addition, subtraction, overflow, and two’s-complement arithmetic.'],
-      ['floating-point', 'Floating-Point Representation', 'IEEE 754, precision, rounding, exceptional values, and numerical error.'],
-      ['boolean-logic', 'Boolean Algebra and Logic Gates', 'Truth tables, Boolean expressions, and the building blocks of digital systems.'],
-      ['digital-circuits', 'Combinational and Sequential Circuits', 'Adders, multiplexers, flip-flops, counters, and state.'],
-      ['processor-organization', 'Processor Organization', 'Registers, ALU, control unit, datapaths, and basic CPU structure.'],
-      ['instruction-sets', 'Instruction Set Architecture', 'Instructions, operands, addressing modes, registers, and machine code.'],
-      ['instruction-execution', 'Instruction Execution', 'Fetch, decode, execute, memory access, and write-back.'],
-      ['cpu-pipelining', 'CPU Pipelining', 'Pipeline stages, hazards, forwarding, stalls, and throughput.'],
-      ['branch-prediction', 'Branch Prediction and Speculation', 'Control dependencies, prediction, and speculative execution.'],
-      ['advanced-cpu', 'Superscalar and Out-of-Order CPUs', 'Instruction-level parallelism, reorder buffers, and retirement.'],
-      ['memory-hierarchy', 'Memory Hierarchy', 'Registers, caches, main memory, locality, latency, and bandwidth.'],
-      ['virtual-memory-hardware', 'Address Translation and TLB', 'Virtual addresses, page tables, translation lookaside buffers, and page walks.'],
-      ['cache-coherence', 'Cache Coherence and NUMA', 'Coherence protocols, cache consistency, memory locality, and NUMA effects.'],
-      ['io-architecture', 'I/O, PCIe, DMA, and Interrupts', 'Peripheral communication, DMA engines, interrupts, and polling.'],
-      ['nic-architecture', 'NIC Architecture', 'Queues, descriptors, DMA rings, offloads, RSS, and packet processing.'],
-      ['hardware-gpu-architecture', 'GPU Architecture', 'SIMT execution, streaming multiprocessors, occupancy, and GPU memory.'],
-    ]),
-  },
-  {
-    id: 'operating-systems', code: 'B', title: 'Operating Systems & Linux', shortTitle: 'Operating Systems', icon: '▣',
-    description: 'Study how the kernel manages execution, memory, concurrency, storage, devices, and isolation.',
-    outcome: 'Investigate and diagnose process, memory, scheduling, storage, and kernel behaviour on Linux.',
-    subjects: topics([
-      ['os-fundamentals', 'Operating System and Kernel Fundamentals', 'Kernel responsibilities, user space, kernel space, and resource abstraction.'],
-      ['system-calls', 'System Calls and User–Kernel Transitions', 'How applications request privileged services from the operating system.'],
-      ['processes', 'Processes and Process Lifecycle', 'Creation, execution, states, termination, and process identifiers.'],
-      ['threads-scheduling', 'Threads and CPU Scheduling', 'Thread models, scheduling policies, run queues, and fairness.'],
-      ['context-switching', 'Context Switching and Interrupts', 'Saved execution state, interrupt handling, and scheduling transitions.'],
-      ['virtual-memory', 'Virtual Memory and Address Spaces', 'Per-process address spaces, protection, and virtual-to-physical mapping.'],
-      ['paging', 'Paging and Page Faults', 'Page tables, page faults, demand paging, and memory pressure.'],
-      ['heap-stack', 'Heap, Stack, and Allocation', 'Allocation lifetimes, memory layout, fragmentation, and allocators.'],
-      ['synchronization', 'Synchronization and Concurrency', 'Critical sections, races, locks, and coordination.'],
-      ['locks-atomics', 'Mutexes, Semaphores, and Atomics', 'Synchronization primitives and their correct use.'],
-      ['deadlocks', 'Deadlocks and Race Conditions', 'Necessary deadlock conditions, prevention, detection, and debugging.'],
-      ['filesystems', 'Filesystems and File Descriptors', 'File abstraction, descriptors, directory trees, and metadata.'],
-      ['storage-io', 'Block Devices and Storage I/O', 'Block layers, buffering, caching, schedulers, and persistence.'],
-      ['linux-observation', 'Linux Process and Memory Internals', 'procfs, sysfs, ps, top, vmstat, and memory inspection.'],
-      ['linux-networking', 'Linux Networking Internals', 'Sockets, kernel networking paths, queues, and connection tracking.'],
-      ['namespaces-cgroups', 'Namespaces and Cgroups', 'Isolation, resource control, and container foundations.'],
-      ['ebpf-tracing', 'eBPF, Tracing, and Observability', 'Instrumentation, tracepoints, probes, and performance analysis.'],
-      ['kernel-debugging', 'Kernel Debugging and Performance Analysis', 'strace, perf, ftrace concepts, logs, and systematic diagnosis.'],
-    ]),
-  },
-  {
-    id: 'networking', code: 'C', title: 'Computer Networking', shortTitle: 'Networking', icon: '⌁',
-    description: 'Follow data from a physical interface through the network stack and across routed, switched, and transport networks.',
-    outcome: 'Trace packet movement and independently troubleshoot connectivity, latency, loss, and routing failures.',
-    subjects: topics([
-      ['osi-tcpip', 'OSI and TCP/IP Models', 'Layering, encapsulation, protocol responsibilities, and practical limits of models.'],
-      ['binary-subnetting', 'Binary Networking and Subnetting', 'Address structure, masks, CIDR, subnet calculations, and route aggregation.'],
-      ['ethernet-mac', 'Ethernet and MAC Addressing', 'Frames, MAC learning, broadcast domains, and Ethernet switching.'],
-      ['arp-ip', 'ARP, IPv4, and IPv6', 'Neighbor discovery, addressing, packet headers, and address resolution.'],
-      ['switching-vlans', 'Switching and VLANs', 'Forwarding tables, trunking, access ports, and segmentation.'],
-      ['routing-tables', 'Routing and Routing Tables', 'Longest-prefix match, next hops, and route selection.'],
-      ['tcp-fundamentals', 'TCP Fundamentals', 'Connections, streams, sequence numbers, acknowledgements, and reliability.'],
-      ['udp', 'UDP and Datagram Transport', 'Datagrams, delivery semantics, and application-level reliability.'],
-      ['tcp-control', 'TCP Reliability and Congestion Control', 'Retransmission, flow control, congestion windows, and recovery.'],
-      ['dns-dhcp', 'DNS and DHCP', 'Name resolution, leases, discovery, and address configuration.'],
-      ['http-tls', 'HTTP and TLS', 'Application requests, encryption, certificates, and secure sessions.'],
-      ['nat-firewalls', 'NAT, Firewalls, and Connection Tracking', 'Address translation, stateful filtering, and packet policy.'],
-      ['ospf-bgp', 'Static Routing, OSPF, and BGP', 'Route exchange, topology, path selection, and policy.'],
-      ['redundancy-lacp', 'Redundancy, VRRP, and LACP', 'Gateway redundancy, link aggregation, and failure behaviour.'],
-      ['load-balancing', 'Load Balancing and Network Design', 'Layer 4/7 balancing, health checks, and traffic distribution.'],
-      ['linux-network-stack', 'Linux Networking Stack', 'Socket buffers, routing, netfilter concepts, and packet traversal.'],
-      ['nic-queues-napi', 'NIC Queues, RSS, and NAPI', 'Receive/transmit queues, interrupt moderation, and CPU distribution.'],
-      ['dpdk', 'DPDK and Kernel Bypass', 'Polling, huge pages, user-space drivers, and trade-offs.'],
-      ['rdma-roce', 'RDMA and RoCEv2', 'Remote memory access, queue pairs, completion queues, and loss considerations.'],
-      ['ptp', 'PTP and Time Synchronization', 'Clock domains, precision time protocol, and synchronization error.'],
-    ]),
-  },
-  {
-    id: 'distributed-systems', code: 'D', title: 'Distributed Systems', shortTitle: 'Distributed Systems', icon: '⠿',
-    description: 'Understand correctness and availability when independent machines communicate over networks and fail independently.',
-    outcome: 'Reason about distributed guarantees, failure modes, replication, coordination, and recovery.',
-    subjects: topics([
-      ['distributed-fundamentals', 'Distributed Systems Fundamentals', 'Motivations, nodes, communication, coordination, and system boundaries.'],
-      ['partial-failures', 'Partial Failures and Network Partitions', 'Why components fail independently and why remote calls are uncertain.'],
-      ['latency-availability', 'Latency and Availability', 'Response-time distributions, availability objectives, and failure domains.'],
-      ['clocks', 'Physical and Logical Clocks', 'Clock drift, Lamport clocks, vector clocks, and causal order.'],
-      ['failure-detection', 'Failure Detection', 'Timeouts, suspicion, heartbeats, and imperfect failure detectors.'],
-      ['leader-election', 'Leader Election', 'Terms, epochs, split brain, and leadership transitions.'],
-      ['consensus', 'Consensus Fundamentals', 'Agreement, safety, liveness, and system assumptions.'],
-      ['raft', 'Raft and Replicated Logs', 'Terms, elections, log replication, commitment, and membership.'],
-      ['quorums', 'Quorums and Replication', 'Read/write quorums, replica placement, and consistency trade-offs.'],
-      ['consistency', 'Strong and Eventual Consistency', 'Consistency models, stale reads, and convergence.'],
-      ['linearizability', 'Linearizability and Serializability', 'Real-time ordering and transaction isolation guarantees.'],
-      ['cap', 'CAP Theorem and Its Limits', 'Partition tolerance, consistency, availability, and practical interpretation.'],
-      ['transactions', 'Transactions and Distributed Transactions', 'Atomicity, commit protocols, sagas, and failure recovery.'],
-      ['idempotency-retries', 'Idempotency, Retries, and Timeouts', 'Duplicate requests, retry budgets, jitter, and safe operations.'],
-      ['sharding', 'Partitioning and Sharding', 'Partition keys, rebalancing, hotspots, and locality.'],
-      ['messaging', 'Message Queues and Event-Driven Systems', 'Delivery semantics, ordering, consumers, and replay.'],
-      ['backpressure', 'Backpressure and Flow Control', 'Bounded queues, overload, admission control, and load shedding.'],
-      ['distributed-storage', 'Distributed Storage', 'Replication, metadata, placement, repair, and durability.'],
-      ['distributed-databases', 'Distributed Databases', 'Query coordination, transactions, indexes, and consistency.'],
-      ['recovery', 'Recovery and Fault Tolerance', 'Detection, repair, failover, recovery points, and recovery objectives.'],
-    ]),
-  },
-  {
-    id: 'cloud-virtualization', code: 'E', title: 'Cloud & Virtualization', shortTitle: 'Cloud & Virtualization', icon: '☁',
-    description: 'Build from hardware virtualization to VMs, containers, orchestration, cloud control planes, and infrastructure automation.',
-    outcome: 'Design and troubleshoot multi-tenant compute, network, and storage infrastructure.',
-    subjects: topics([
-      ['virtualization-fundamentals', 'Virtualization Fundamentals', 'Isolation, abstraction, resource sharing, and virtualization goals.'],
-      ['hypervisor-architecture', 'Hypervisor Architecture', 'Type 1/2 hypervisors, traps, emulation, and hardware-assisted virtualization.'],
-      ['kvm', 'KVM Internals', 'Kernel virtualization interfaces, vCPU execution, and memory virtualization.'],
-      ['qemu', 'QEMU and Device Emulation', 'Machine models, emulated devices, and paravirtualized I/O.'],
-      ['vm-lifecycle', 'Virtual Machine Lifecycle', 'Provisioning, boot, migration, snapshots, and teardown.'],
-      ['virtual-networking', 'Virtual Networking', 'Bridges, overlays, virtual switches, routing, and security groups.'],
-      ['ceph', 'Distributed Storage and Ceph', 'RADOS, MON, OSD, placement groups, replication, and recovery.'],
-      ['container-fundamentals', 'Container Fundamentals', 'Process isolation, namespaces, cgroups, and images.'],
-      ['docker-architecture', 'Docker Architecture', 'Images, layers, registries, daemon/client concepts, and build flow.'],
-      ['container-runtimes', 'Container Runtimes', 'OCI concepts, runtimes, shims, and container lifecycle.'],
-      ['container-network-storage', 'Container Networking and Storage', 'Network namespaces, bridges, volumes, and mount propagation.'],
-      ['kubernetes-architecture', 'Kubernetes Architecture', 'Control plane, nodes, API objects, and reconciliation.'],
-      ['kubernetes-control-plane', 'API Server, Scheduler, and Controllers', 'Admission, scheduling decisions, controller loops, and desired state.'],
-      ['kubernetes-networking', 'Kubernetes Networking', 'Pod networking, Services, DNS, ingress, and CNI.'],
-      ['kubernetes-storage', 'Kubernetes Storage', 'Volumes, PVs, PVCs, StorageClasses, and CSI.'],
-      ['operators', 'Operators and Reconciliation', 'Custom resources, controllers, idempotence, and convergence.'],
-      ['cloud-control-planes', 'Cloud Control Planes', 'API, orchestration, schedulers, agents, and resource state.'],
-      ['multi-tenancy', 'Multi-Tenancy and Resource Isolation', 'Quotas, noisy neighbours, security boundaries, and accounting.'],
-      ['cloudstack', 'Apache CloudStack Architecture', 'Management server, agents, zones, pods, clusters, and storage.'],
-      ['aws-architecture', 'AWS Infrastructure Architecture', 'Regions, availability zones, networking, compute, and storage patterns.'],
-      ['gcp-architecture', 'GCP Infrastructure Architecture', 'Projects, VPCs, regions, zones, IAM, compute, and storage patterns.'],
-      ['iac', 'Infrastructure Automation', 'Desired state, declarative configuration, drift, and safe changes.'],
-    ]),
-  },
-  {
-    id: 'gpu-ai-infrastructure', code: 'F', title: 'GPU & AI Infrastructure', shortTitle: 'GPU & AI Infrastructure', icon: '▤',
-    description: 'Understand accelerated execution, memory movement, GPU scheduling, distributed communication, and AI serving infrastructure.',
-    outcome: 'Measure and design GPU workloads and infrastructure while distinguishing architectural assumptions from actual measurements.',
-    subjects: topics([
-      ['gpu-fundamentals', 'GPU Fundamentals', 'Why GPUs exist, parallel workloads, throughput, and CPU/GPU differences.'],
-      ['gpu-architecture', 'GPU Architecture', 'Streaming multiprocessors, warps, execution units, and memory systems.'],
-      ['cuda-programming-model', 'CUDA Programming Model', 'Host/device execution, kernels, and the CUDA software model.'],
-      ['threads-blocks-grids', 'Threads, Blocks, and Grids', 'Thread indexing, block scheduling, grids, and occupancy.'],
-      ['gpu-memory', 'GPU Memory Hierarchy', 'Registers, shared memory, caches, global memory, and memory coalescing.'],
-      ['host-device', 'CPU–GPU Communication', 'Transfers, pinned memory, unified memory, and synchronization.'],
-      ['gpu-pcie-dma', 'PCIe and DMA for GPUs', 'Transfer paths, copy engines, bandwidth, and topology.'],
-      ['gpu-scheduling', 'GPU Scheduling', 'Workload admission, fairness, batching, and resource contention.'],
-      ['gpu-isolation', 'GPU Resource Isolation', 'Device assignment, partitioning concepts, and multi-tenancy.'],
-      ['multi-gpu', 'Multi-GPU Communication', 'Peer access, collectives, topology, and communication bottlenecks.'],
-      ['distributed-training', 'Distributed Training Fundamentals', 'Data/model parallelism, gradients, and synchronization.'],
-      ['distributed-inference', 'Distributed Inference', 'Parallelism strategies, batching, KV cache, and serving constraints.'],
-      ['model-serving', 'Model Serving Infrastructure', 'Serving architecture, request scheduling, autoscaling, and latency.'],
-      ['gpu-utilization', 'GPU Utilization and Contention', 'Utilization metrics, memory pressure, queueing, and profiling.'],
-      ['gpu-networking', 'GPU Cluster Networking', 'Collectives, RDMA, topology, congestion, and data movement.'],
-      ['ai-infrastructure', 'High-Performance AI Infrastructure', 'End-to-end compute, storage, network, scheduling, and operations.'],
-    ]),
-  },
-  {
-    id: 'system-design', code: 'G', title: 'Large-Scale System Design', shortTitle: 'System Design', icon: '⌘',
-    description: 'Combine computing, networking, storage, distributed systems, reliability, and security to design real platforms.',
-    outcome: 'Propose architectures, make assumptions explicit, quantify trade-offs, and defend design decisions.',
-    subjects: topics([
-      ['requirements-engineering', 'Requirements Engineering', 'Functional requirements, non-functional requirements, scope, and constraints.'],
-      ['workload-estimation', 'Workload Estimation', 'Traffic, storage, bandwidth, concurrency, growth, and capacity assumptions.'],
-      ['latency-throughput', 'Latency and Throughput', 'SLOs, percentiles, tail latency, throughput, and queueing.'],
-      ['capacity-planning', 'Capacity Planning', 'Resource models, headroom, growth forecasts, and bottleneck budgets.'],
-      ['client-server', 'Client–Server Architecture', 'Request/response, state, trust boundaries, and communication.'],
-      ['api-service-architecture', 'API and Service Architecture', 'Interfaces, decomposition, contracts, versioning, and gateways.'],
-      ['database-architecture', 'Database Architecture', 'Data models, indexes, transactions, replication, and access patterns.'],
-      ['caching', 'Caching', 'Cache placement, invalidation, consistency, and stampede prevention.'],
-      ['message-queues', 'Message Queues', 'Asynchronous workflows, delivery, ordering, and backpressure.'],
-      ['load-balancing-design', 'Load Balancing', 'Distribution algorithms, health checks, failover, and session handling.'],
-      ['replication-sharding-design', 'Replication and Sharding', 'Scale-out data design, hotspots, consistency, and rebalancing.'],
-      ['high-availability', 'High Availability', 'Redundancy, failover, failure domains, and availability budgets.'],
-      ['fault-isolation', 'Fault Isolation', 'Bulkheads, timeouts, circuit breakers, and graceful degradation.'],
-      ['disaster-recovery', 'Disaster Recovery', 'Backups, replication, RPO, RTO, and recovery testing.'],
-      ['observability', 'Observability', 'Metrics, logs, traces, correlation, and diagnostic workflows.'],
-      ['performance-engineering', 'Performance Engineering', 'Profiling, load testing, bottleneck analysis, and optimization.'],
-      ['security-architecture', 'Security Architecture', 'Threat modelling, identity, authorization, isolation, and secrets.'],
-      ['cost-tradeoffs', 'Cost and Operational Trade-offs', 'Cost models, complexity, operability, and engineering decisions.'],
-      ['control-plane-design', 'Cloud Control Plane Design', 'Resource APIs, reconciliation, scheduling, metadata, and agents.'],
-      ['inference-platform-design', 'AI Inference Platform Design', 'GPU pools, request scheduling, model serving, and SLOs.'],
-    ]),
-  },
-  {
-    id: 'engineering-practices', code: 'H', title: 'Engineering Practices & DevOps', shortTitle: 'Engineering Practices', icon: '⌁',
-    description: 'Develop the engineering workflow around source control, testing, automation, releases, operations, and platform delivery.',
-    outcome: 'Build, test, release, observe, and operate software and infrastructure reproducibly.',
-    subjects: topics([
-      ['git-fundamentals', 'Git Fundamentals and Object Model', 'Repositories, objects, commits, trees, blobs, refs, and working trees.'],
-      ['git-branching', 'Branching, Merging, and Rebasing', 'Branches, merge bases, conflict resolution, and history rewriting.'],
-      ['github-collaboration', 'GitHub and Collaboration', 'Remote repositories, pull requests, reviews, issues, and repository hygiene.'],
-      ['code-review-release', 'Code Review and Release Management', 'Review practices, versioning, tags, changelogs, and release integrity.'],
-      ['software-testing', 'Software Testing Fundamentals', 'Unit, integration, system, contract, and end-to-end testing.'],
-      ['cicd-architecture', 'CI/CD Architecture', 'Build pipelines, artifacts, promotion, approvals, and deployment stages.'],
-      ['github-actions', 'GitHub Actions', 'Workflow syntax, runners, jobs, artifacts, permissions, and secrets.'],
-      ['docker-pipelines', 'Docker-Based Build Pipelines', 'Reproducible images, caching, scanning, and artifact publishing.'],
-      ['terraform', 'Terraform and Infrastructure as Code', 'Providers, resources, state, plans, drift, and modules.'],
-      ['ansible', 'Ansible and Configuration Management', 'Inventory, playbooks, idempotence, roles, and execution.'],
-      ['deployment-strategies', 'Deployment Strategies', 'Rolling, blue/green, canary, rollback, and progressive delivery.'],
-      ['monitoring-alerting', 'Monitoring and Alerting', 'Signals, thresholds, alert quality, and operational response.'],
-      ['prometheus-grafana', 'Prometheus and Grafana', 'Metrics collection, PromQL concepts, dashboards, and alert rules.'],
-      ['logs-traces', 'Logging and Distributed Tracing', 'Structured logs, trace context, spans, and cross-service diagnosis.'],
-      ['sre', 'SRE and Reliability Engineering', 'SLIs, SLOs, error budgets, incidents, and postmortems.'],
-      ['platform-engineering', 'Platform Engineering', 'Internal platforms, golden paths, self-service, and developer experience.'],
-    ]),
-  },
-];
+const sourceDomains = curriculumData as RawDomain[];
 
-export const publishedCount = domains.reduce((sum, domain) => sum + domain.subjects.filter((topic) => topic.status === 'available').length, 0);
+const parseStatus = (status: string, topicId: string): Topic['status'] => {
+  if (status === 'available' || status === 'upcoming') return status;
+  throw new Error(`Invalid publication status "${status}" for topic "${topicId}"`);
+};
+
+export const domains: Domain[] = sourceDomains.map((domain) => ({
+  ...domain,
+  subjects: domain.subjects.map((topic) => ({
+    ...topic,
+    status: parseStatus(topic.status, topic.id),
+  })),
+}));
+
 export const totalCount = domains.reduce((sum, domain) => sum + domain.subjects.length, 0);
-export const availableLessons = domains.flatMap((domain) => domain.subjects.filter((topic) => topic.status === 'available').map((topic) => ({ ...topic, domain })));
