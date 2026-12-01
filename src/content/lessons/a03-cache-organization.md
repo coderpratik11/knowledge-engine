@@ -5,7 +5,7 @@ subject: memory-hierarchy
 module: cache-design
 title: "Cache Organization: Indexing, Associativity and Replacement"
 slug: cache-organization-indexing-associativity-replacement
-status: draft
+status: available
 difficulty: advanced
 prerequisites:
   - architecture-out-of-order-execution
